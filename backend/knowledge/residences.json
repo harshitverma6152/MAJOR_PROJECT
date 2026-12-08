@@ -1,0 +1,601 @@
+{
+  "aurelia-twilight-villa": {
+    "neighbourhood": "Malabar Hill is South Mumbai's quietest heritage promontory, known for leafy avenues, Hanging Gardens, and diplomatic residences overlooking Back Bay.",
+    "transit_points": {
+      "airport": {
+        "name": "Chhatrapati Shivaji Maharaj International Airport",
+        "lat": 19.0896,
+        "lon": 72.8656
+      },
+      "railway": {
+        "name": "Mumbai Central Railway Station",
+        "lat": 18.969,
+        "lon": 72.8193
+      },
+      "metro": {
+        "name": "Grant Road / Aqua Line Metro",
+        "lat": 18.9633,
+        "lon": 72.8165
+      }
+    },
+    "schools": [
+      "Cathedral & John Connon School",
+      "BD Somani International School",
+      "Walsingham House School"
+    ],
+    "hospitals": [
+      "Breach Candy Hospital",
+      "Jaslok Hospital",
+      "Sir H.N. Reliance Foundation Hospital"
+    ],
+    "malls_restaurants": [
+      "Palladium & Phoenix Mills",
+      "The Table Colaba",
+      "Masala Library",
+      "Bombay Canteen"
+    ],
+    "climate": "Tropical coastal: pleasant winters (18–29°C, Nov–Feb), warm humid summers (Mar–May), lush monsoon rains (Jun–Sep).",
+    "best_time": "November to February offers clear sea breezes and ideal sunset viewing.",
+    "connectivity": "Direct access to Marine Drive, Coastal Road tunnel, and Bandra-Worli Sea Link.",
+    "ideal_buyer": "Industrialists, family offices, and global executives seeking a quiet South Mumbai generational estate.",
+    "lifestyle": "Morning walks at Hanging Gardens, private yacht moorings off Apollo Bunder, and discreet club culture at Willingdon.",
+    "appreciation": "Malabar Hill commands enduring scarcity value due to strict heritage zoning and minimal new villa supply.",
+    "faqs": [
+      {
+        "q": "How many bedrooms does The Aurelia Twilight Villa have?",
+        "a": "It features 6 bedroom suites and 7 bathrooms across 9,400 sq.ft."
+      },
+      {
+        "q": "What is the price of The Aurelia Twilight Villa?",
+        "a": "The Aurelia Twilight Villa is listed at ₹18.50 Cr."
+      },
+      {
+        "q": "Does it have a swimming pool?",
+        "a": "Yes, it includes an infinity reflection pool and a private cypress courtyard."
+      },
+      {
+        "q": "Is it RERA registered?",
+        "a": "Yes, full RERA documentation and title dossiers are available during private consultation."
+      },
+      {
+        "q": "What hospitals are nearby?",
+        "a": "Breach Candy Hospital and Jaslok Hospital are within South Mumbai's immediate medical corridor."
+      },
+      {
+        "q": "Which schools are close by?",
+        "a": "Cathedral & John Connon School and BD Somani International School are easily accessible."
+      },
+      {
+        "q": "How is airport connectivity?",
+        "a": "The Coastal Road and Sea Link connect Malabar Hill smoothly to Mumbai International Airport."
+      },
+      {
+        "q": "Can I book a private viewing?",
+        "a": "Yes, private viewings can be scheduled by appointment through ZYRA or your advisor."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 7850,
+      "super_builtup_sqft": 9400,
+      "plot_area_sqft": 11200,
+      "ceiling_height_ft": 14,
+      "floors": "G + 2 Levels",
+      "facing": "West (Back Bay Sea View)",
+      "parking_bays": 3
+    },
+    "rates": {
+      "total_price_cr": 18.5,
+      "rate_per_sqft_inr": 19681,
+      "maintenance_per_month_inr": 65000,
+      "possession_status": "Ready to Move (OC Received)"
+    },
+    "contractor": {
+      "company": "Pallonji & Sons Bespoke Contracting Pvt. Ltd.",
+      "principal_engineer": "Er. Rajeshwar Kulkarni (M.Tech Structural, IIT Bombay)",
+      "architect": "Studio Vastu & Limestone Architects, Mumbai",
+      "structural_grade": "M50 High-Durability Marine Concrete, Italian Travertine Cladding, Seismic Zone III Compliant",
+      "warranty": "10-Year Structural Warranty & 5-Year Waterproofing Guarantee",
+      "rera_contractor_reg": "MH-RERA-CONT-2024-8812",
+      "contact_desk": "projects-west@aureliaestates.ai · +91 22 4890 1100"
+    }
+  },
+  "sovereign-skyline-penthouse": {
+    "neighbourhood": "Worli Sea Face blends seafront promenade living with Mumbai's premier luxury towers and immediate Bandra-Worli Sea Link access.",
+    "transit_points": {
+      "airport": {
+        "name": "Chhatrapati Shivaji Maharaj International Airport",
+        "lat": 19.0896,
+        "lon": 72.8656
+      },
+      "railway": {
+        "name": "Lower Parel / Dadar Western",
+        "lat": 19.0178,
+        "lon": 72.8478
+      },
+      "metro": {
+        "name": "Worli Aqua Line Metro Station",
+        "lat": 19.011,
+        "lon": 72.818
+      }
+    },
+    "schools": [
+      "Dhirubhai Ambani International School (BKC)",
+      "Ascend International School",
+      "Bombay Scottish School"
+    ],
+    "hospitals": [
+      "Hinduja Hospital Mahim",
+      "Breach Candy Hospital",
+      "Global Hospital Parel"
+    ],
+    "malls_restaurants": [
+      "St. Regis & Palladium",
+      "Masque",
+      "AER Four Seasons",
+      "Bastian Worli"
+    ],
+    "climate": "Breezy Arabian Sea frontage; mild winters (19–29°C), lively southwest monsoons (Jun–Sep).",
+    "best_time": "October to March for uninterrupted twilight skyline views.",
+    "connectivity": "2 minutes to Bandra-Worli Sea Link, 15 minutes to BKC and Lower Parel business districts.",
+    "ideal_buyer": "Founders, financial principals, and C-suite leaders wanting lock-and-leave sky-villa privacy.",
+    "lifestyle": "Private elevator arrival, sunset aperitifs on a 360-degree terrace, and fine dining within minutes.",
+    "appreciation": "Worli Sea Face remains one of India's most liquid ultra-prime residential corridors.",
+    "faqs": [
+      {
+        "q": "What is the price of Sovereign Skyline Penthouse?",
+        "a": "Sovereign Skyline Penthouse is priced at ₹24.00 Cr."
+      },
+      {
+        "q": "What is the carpet area and layout?",
+        "a": "It spans 7,800 sq.ft with 5 bedroom suites and 6 bathrooms."
+      },
+      {
+        "q": "Does it have a private lift?",
+        "a": "Yes, it includes a dedicated private elevator foyer."
+      },
+      {
+        "q": "How close is BKC?",
+        "a": "Bandra-Kurla Complex is accessible via the Bandra-Worli Sea Link."
+      },
+      {
+        "q": "What dining and clubs are nearby?",
+        "a": "Four Seasons AER, Bastian Worli, and St. Regis Palladium are all nearby."
+      },
+      {
+        "q": "Which schools serve Worli families?",
+        "a": "Bombay Scottish School and Dhirubhai Ambani International School in BKC are popular choices."
+      },
+      {
+        "q": "Is parking included?",
+        "a": "Yes, dedicated multi-car covered bays are included."
+      },
+      {
+        "q": "Can I schedule a tour?",
+        "a": "Yes, we can reserve a private twilight viewing by appointment."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 6400,
+      "super_builtup_sqft": 7800,
+      "terrace_sqft": 1850,
+      "ceiling_height_ft": 13.5,
+      "floors": "58th & 59th Duplex Sky Levels",
+      "facing": "West-Northwest (Arabian Sea & Sea Link)",
+      "parking_bays": 4
+    },
+    "rates": {
+      "total_price_cr": 24.0,
+      "rate_per_sqft_inr": 30769,
+      "maintenance_per_month_inr": 88000,
+      "possession_status": "Ready to Move (OC Received)"
+    },
+    "contractor": {
+      "company": "L&T Realty High-Rise & Bespoke Interiors Division",
+      "principal_engineer": "Er. Vikramaditya Deshmukh (Lead High-Rise Structural)",
+      "architect": "HBA & Worli Sky Atelier",
+      "structural_grade": "High-Strength Composite Steel-Concrete Core, Double-Glazed Acoustic Hurricane Glass",
+      "warranty": "10-Year Structural & Facade Warranty",
+      "rera_contractor_reg": "MH-RERA-CONT-2024-9045",
+      "contact_desk": "skyline-desk@aureliaestates.ai · +91 22 4890 2200"
+    }
+  },
+  "villa-azure": {
+    "neighbourhood": "Assagao Ridge in North Goa is celebrated for boutique architecture, heritage Banyan lanes, and proximity to Vagator and Anjuna beaches.",
+    "transit_points": {
+      "airport": {
+        "name": "Manohar International Airport (Mopa)",
+        "lat": 15.731,
+        "lon": 73.868
+      },
+      "railway": {
+        "name": "Thivim Railway Station",
+        "lat": 15.6194,
+        "lon": 73.8337
+      },
+      "metro": {
+        "name": "Mapusa Regional Transit Hub",
+        "lat": 15.5915,
+        "lon": 73.8087
+      }
+    },
+    "schools": [
+      "Sunshine Worldwide School",
+      "Sharada Mandir School",
+      "Ardee School Goa"
+    ],
+    "hospitals": [
+      "Manipal Hospital Goa",
+      "Vision Hospital Mapusa",
+      "Healthway Hospital"
+    ],
+    "malls_restaurants": [
+      "Gunpowder Assagao",
+      "Bawri",
+      "Mojigao",
+      "Izumi Assagao"
+    ],
+    "climate": "Warm coastal tropical; dry pleasant winters (20–31°C, Nov–Feb), lush green monsoons (Jun–Sep).",
+    "best_time": "November to March for outdoor pool living and coastal sunsets.",
+    "connectivity": "Smooth drive to Mopa International Airport and North Goa's dining belt.",
+    "ideal_buyer": "Second-home collectors, creative founders, and hospitality-minded families.",
+    "lifestyle": "Slow mornings under travertine arches, artisanal dining in Assagao, and cliffside sunset swims.",
+    "appreciation": "Assagao's boutique villa enclave sees sustained demand from Mumbai, Delhi, and Bengaluru buyers.",
+    "faqs": [
+      {
+        "q": "What is the price of Villa Azure?",
+        "a": "Villa Azure is listed at ₹14.25 Cr."
+      },
+      {
+        "q": "How many bedrooms and sq.ft?",
+        "a": "It offers 5 bedrooms, 6 bathrooms, and 8,100 sq.ft of living space."
+      },
+      {
+        "q": "Which airport is closest?",
+        "a": "Manohar International Airport (Mopa) is the closest airport to Assagao Ridge."
+      },
+      {
+        "q": "Does Villa Azure have an infinity pool?",
+        "a": "Yes, it features a cliffside infinity pool and olive grove garden."
+      },
+      {
+        "q": "Are good restaurants nearby?",
+        "a": "Assagao is home to Gunpowder, Izumi, Bawri, and Mojigao."
+      },
+      {
+        "q": "What hospitals are nearby?",
+        "a": "Vision Hospital Mapusa and Manipal Hospital Goa serve North Goa."
+      },
+      {
+        "q": "Is it suitable for year-round living?",
+        "a": "Yes, it includes full staff quarters and modern climate control."
+      },
+      {
+        "q": "Can I book a Saturday viewing?",
+        "a": "Yes, Saturday private viewings can be booked directly here."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 6700,
+      "super_builtup_sqft": 8100,
+      "plot_area_sqft": 13500,
+      "ceiling_height_ft": 13,
+      "floors": "G + 1 Coastal Pavilion",
+      "facing": "West (Sunset Horizon)",
+      "parking_bays": 3
+    },
+    "rates": {
+      "total_price_cr": 14.25,
+      "rate_per_sqft_inr": 17593,
+      "maintenance_per_month_inr": 48000,
+      "possession_status": "Ready to Move"
+    },
+    "contractor": {
+      "company": "Konkan Heritage & Travertine Builders LLP",
+      "principal_engineer": "Er. Sameer Naik (Coastal Civil & Foundation Specialist)",
+      "architect": "Atelier Goa & Lisbon Design Collective",
+      "structural_grade": "Laterite-Reinforced Waterproofed Frame, Anti-Saline Marine Steel, Natural Lime Plaster",
+      "warranty": "10-Year Structural & Monsoon-Proofing Warranty",
+      "rera_contractor_reg": "GA-RERA-CONT-2024-4410",
+      "contact_desk": "goa-projects@aureliaestates.ai · +91 832 248 9100"
+    }
+  },
+  "edelweiss-chalet": {
+    "neighbourhood": "Mashobra Crest sits amid protected cedar and deodar forests above Shimla, offering crisp mountain air and complete privacy.",
+    "transit_points": {
+      "airport": {
+        "name": "Shimla Airport (Jubbarhatti)",
+        "lat": 31.0818,
+        "lon": 77.0674
+      },
+      "railway": {
+        "name": "Shimla Heritage Railway Station",
+        "lat": 31.1033,
+        "lon": 77.1597
+      },
+      "metro": {
+        "name": "Chandigarh Transit Gateway",
+        "lat": 30.7333,
+        "lon": 76.7794
+      }
+    },
+    "schools": [
+      "Bishop Cotton School Shimla",
+      "Auckland House School",
+      "Lawrence School Sanawar (en route)"
+    ],
+    "hospitals": [
+      "Indira Gandhi Medical College Hospital",
+      "Deen Dayal Upadhyay Hospital"
+    ],
+    "malls_restaurants": [
+      "Wildflower Hall Dining",
+      "Oberoi Cecil",
+      "Cafe Simla Times",
+      "Mall Road Boutiques"
+    ],
+    "climate": "Alpine temperate: cool summers (14–24°C), crisp autumns, and snowy winters (0–10°C, Dec–Feb).",
+    "best_time": "April to June for summer retreats and December to January for snow.",
+    "connectivity": "Connected via Mashobra-Shimla Ridge road and Chandigarh express highway.",
+    "ideal_buyer": "Families seeking a serene summer sanctuary or winter alpine retreat.",
+    "lifestyle": "Fireside evenings on a heated stone terrace, forest trails, and private cellar tastings.",
+    "appreciation": "Strict forest conservation limits new luxury construction in Mashobra, preserving exclusivity.",
+    "faqs": [
+      {
+        "q": "What is the price of Edelweiss Chalet?",
+        "a": "Edelweiss Chalet is listed at ₹11.80 Cr, making it our most accessible estate."
+      },
+      {
+        "q": "How large is Edelweiss Chalet?",
+        "a": "It spans 6,200 sq.ft with 4 bedrooms and 5 bathrooms."
+      },
+      {
+        "q": "Is the terrace heated for winter?",
+        "a": "Yes, it includes a heated stone terrace and wood-burning hearth."
+      },
+      {
+        "q": "Which airport is closest?",
+        "a": "Shimla Airport (Jubbarhatti) is the nearest regional airport, with Chandigarh as the major hub."
+      },
+      {
+        "q": "Are boarding schools nearby?",
+        "a": "Bishop Cotton School and Auckland House School are in Shimla."
+      },
+      {
+        "q": "When does it snow in Mashobra?",
+        "a": "Snowfall typically occurs between late December and February."
+      },
+      {
+        "q": "Is there a wine cellar?",
+        "a": "Yes, the chalet includes a private temperature-controlled cellar."
+      },
+      {
+        "q": "Can I arrange a site visit?",
+        "a": "Yes, private viewings can be scheduled with our highland concierge."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 5100,
+      "super_builtup_sqft": 6200,
+      "plot_area_sqft": 9800,
+      "ceiling_height_ft": 12.5,
+      "floors": "G + 1 + Loft",
+      "facing": "South-East (Himalayan Cedar Valley)",
+      "parking_bays": 2
+    },
+    "rates": {
+      "total_price_cr": 11.8,
+      "rate_per_sqft_inr": 19032,
+      "maintenance_per_month_inr": 42000,
+      "possession_status": "Ready to Move"
+    },
+    "contractor": {
+      "company": "Himalayan Timber & Seismic Engineering Works",
+      "principal_engineer": "Er. Harish Thakur (Seismic Zone IV Specialist)",
+      "architect": "Shimla Alpine Craft Studio",
+      "structural_grade": "Seismic Zone IV Base-Isolated RCC Frame, Charred Cedar Cladding, Triple-Glazed Thermal Glass",
+      "warranty": "10-Year Seismic & Thermal Envelope Warranty",
+      "rera_contractor_reg": "HP-RERA-CONT-2024-3109",
+      "contact_desk": "highland-desk@aureliaestates.ai · +91 177 280 5500"
+    }
+  },
+  "solstice-mansion": {
+    "neighbourhood": "DLF Camellias Enclave along Golf Course Road in Gurugram is NCR's flagship gated ultra-luxury address.",
+    "transit_points": {
+      "airport": {
+        "name": "Indira Gandhi International Airport (DEL)",
+        "lat": 28.5562,
+        "lon": 77.1
+      },
+      "railway": {
+        "name": "Gurugram Railway Station",
+        "lat": 28.4894,
+        "lon": 77.011
+      },
+      "metro": {
+        "name": "Sector 42-43 Rapid Metro",
+        "lat": 28.4581,
+        "lon": 77.0972
+      }
+    },
+    "schools": [
+      "The Shri Ram School Aravali",
+      "Pathways World School",
+      "Lancers International School"
+    ],
+    "hospitals": [
+      "Medanta The Medicity",
+      "Artemis Hospital",
+      "Fortis Memorial Research Institute"
+    ],
+    "malls_restaurants": [
+      "One Horizon Center",
+      "Ambience Mall",
+      "Comorin",
+      "Indian Accent (Delhi)"
+    ],
+    "climate": "Semi-arid continental: crisp winters (8–22°C, Nov–Feb), warm summers (Apr–Jun), moderate monsoons.",
+    "best_time": "October to March for golf and outdoor courtyard entertaining.",
+    "connectivity": "Direct Golf Course Road signal-free corridor to IGI Airport and South Delhi.",
+    "ideal_buyer": "NCR industrialists, corporate leaders, and global NRIs seeking gated golf-frontage scale.",
+    "lifestyle": "Championship golf mornings, private wellness club access, and architectural entertaining.",
+    "appreciation": "Golf Course Road's ultra-prime enclave has set benchmark capital values across North India.",
+    "faqs": [
+      {
+        "q": "What is the price of Solstice Mansion?",
+        "a": "Solstice Mansion is listed at ₹21.40 Cr."
+      },
+      {
+        "q": "How big is Solstice Mansion?",
+        "a": "It offers 10,200 sq.ft with 6 bedrooms and 7 bathrooms."
+      },
+      {
+        "q": "How close is IGI Airport?",
+        "a": "Indira Gandhi International Airport is directly connected via Golf Course Road and NH-48."
+      },
+      {
+        "q": "What hospitals are nearby?",
+        "a": "Medanta The Medicity, Fortis, and Artemis are all in Gurugram."
+      },
+      {
+        "q": "Are international schools close?",
+        "a": "The Shri Ram School Aravali and Pathways are within easy reach."
+      },
+      {
+        "q": "Does it have golf frontage?",
+        "a": "Yes, the enclave overlooks championship golf greens."
+      },
+      {
+        "q": "How many cars can park?",
+        "a": "It includes a private 6-car basement garage."
+      },
+      {
+        "q": "Is it ready for private viewing?",
+        "a": "Yes, viewings are available by prior appointment."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 8600,
+      "super_builtup_sqft": 10200,
+      "plot_area_sqft": 14800,
+      "ceiling_height_ft": 14.5,
+      "floors": "G + 2 + Basement",
+      "facing": "North-East (Golf Greens)",
+      "parking_bays": 6
+    },
+    "rates": {
+      "total_price_cr": 21.4,
+      "rate_per_sqft_inr": 20980,
+      "maintenance_per_month_inr": 78000,
+      "possession_status": "Ready to Move (OC Received)"
+    },
+    "contractor": {
+      "company": "Tata Projects & NCR Ultra-Prime Contracts",
+      "principal_engineer": "Er. Arvind Malhotra (Director, Structural Engineering)",
+      "architect": "Morphogenesis & Aravali Modernist Studio",
+      "structural_grade": "Post-Tensioned Architectural Concrete, Automated Solar-Control Bronze Glass",
+      "warranty": "10-Year Structural & Smart-Home Automation Warranty",
+      "rera_contractor_reg": "HR-RERA-CONT-2024-7721",
+      "contact_desk": "ncr-projects@aureliaestates.ai · +91 124 410 8800"
+    }
+  },
+  "the-belvedere": {
+    "neighbourhood": "Sadashivanagar is Bengaluru's most established garden-estate enclave, prized for old-growth rain trees and quiet avenues.",
+    "transit_points": {
+      "airport": {
+        "name": "Kempegowda International Airport (BLR)",
+        "lat": 13.1986,
+        "lon": 77.7066
+      },
+      "railway": {
+        "name": "KSR Bengaluru City Junction",
+        "lat": 12.9781,
+        "lon": 77.5697
+      },
+      "metro": {
+        "name": "Sandal Soap Factory / Malleswaram Metro",
+        "lat": 13.011,
+        "lon": 77.554
+      }
+    },
+    "schools": [
+      "Bishop Cotton Boys' & Girls' School",
+      "Mallya Aditi International",
+      "Vidya Niketan School"
+    ],
+    "hospitals": [
+      "MS Ramaiah Memorial Hospital",
+      "Manipal Hospital",
+      "Aster CMI Hospital"
+    ],
+    "malls_restaurants": [
+      "Orion Mall",
+      "UB City Luxury Collection",
+      "Karavalli",
+      "Lupa"
+    ],
+    "climate": "Salubrious plateau climate year-round (16–28°C most months, mild summers and gentle breezes).",
+    "best_time": "Year-round comfort, with October to February especially pleasant.",
+    "connectivity": "Seamless access via Bellary Road to Kempegowda International Airport and CBD.",
+    "ideal_buyer": "Technology founders, venture partners, and art collectors seeking central garden-city prestige.",
+    "lifestyle": "Gallery-lit evenings, Sankey Tank morning walks, and effortless hospitality.",
+    "appreciation": "Sadashivanagar's large-plot heritage zoning keeps supply tightly constrained.",
+    "faqs": [
+      {
+        "q": "What is the price of The Belvedere?",
+        "a": "The Belvedere is priced at ₹16.10 Cr."
+      },
+      {
+        "q": "What are the dimensions of The Belvedere?",
+        "a": "It spans 7,450 sq.ft with 5 bedrooms and 6 bathrooms."
+      },
+      {
+        "q": "Does it have an art collection space?",
+        "a": "Yes, it features a museum-grade climate-controlled art vault and travertine gallery foyer."
+      },
+      {
+        "q": "How is airport access?",
+        "a": "Kempegowda International Airport is directly connected via Bellary Road."
+      },
+      {
+        "q": "Which hospitals are nearby?",
+        "a": "MS Ramaiah Memorial and Aster CMI Hospital are close by."
+      },
+      {
+        "q": "What schools are nearby?",
+        "a": "Vidya Niketan, Mallya Aditi, and Bishop Cotton are top choices."
+      },
+      {
+        "q": "Does it use solar energy?",
+        "a": "Yes, it includes an integrated solar microgrid."
+      },
+      {
+        "q": "Can I book a viewing?",
+        "a": "Yes, private tours can be arranged through ZYRA."
+      }
+    ],
+    "measurements": {
+      "carpet_area_sqft": 6200,
+      "super_builtup_sqft": 7450,
+      "plot_area_sqft": 10500,
+      "ceiling_height_ft": 13.5,
+      "floors": "G + 2 Gallery Estate",
+      "facing": "East (Rain-Tree Avenue)",
+      "parking_bays": 4
+    },
+    "rates": {
+      "total_price_cr": 16.1,
+      "rate_per_sqft_inr": 21611,
+      "maintenance_per_month_inr": 54000,
+      "possession_status": "Ready to Move (OC Received)"
+    },
+    "contractor": {
+      "company": "Prestige & Deccan Heritage Contracting Group",
+      "principal_engineer": "Er. Suresh Rao (Principal Civil & MEP Engineer)",
+      "architect": "Bengaluru Atrium & Stone Architects",
+      "structural_grade": "Reinforced Granite-Anchored Foundation, Museum-Grade HVAC Art Vault, Solar Microgrid",
+      "warranty": "10-Year Structural & MEP Systems Warranty",
+      "rera_contractor_reg": "KA-RERA-CONT-2024-6634",
+      "contact_desk": "bengaluru-desk@aureliaestates.ai · +91 80 4120 7700"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "weather:18.95,72.8": {
+    "ts": 1796715841.880568,
+    "data": {
+      "temp_c": 32.1,
+      "wind_kmh": 6.4,
+      "summary": "32.1\u00b0C with 6.4 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:19.02,72.82": {
+    "ts": 1796715850.8736982,
+    "data": {
+      "temp_c": 32.1,
+      "wind_kmh": 6.4,
+      "summary": "32.1\u00b0C with 6.4 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:15.59,73.78": {
+    "ts": 1796715856.7546139,
+    "data": {
+      "temp_c": 34.0,
+      "wind_kmh": 5.0,
+      "summary": "34.0\u00b0C with 5.0 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:31.13,77.23": {
+    "ts": 1796715864.0379395,
+    "data": {
+      "temp_c": 11.6,
+      "wind_kmh": 10.2,
+      "summary": "11.6\u00b0C with 10.2 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:28.44,77.1": {
+    "ts": 1796715868.1040995,
+    "data": {
+      "temp_c": 21.6,
+      "wind_kmh": 9.6,
+      "summary": "21.6\u00b0C with 9.6 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:13.01,77.58": {
+    "ts": 1796715874.7190144,
+    "data": {
+      "temp_c": 29.5,
+      "wind_kmh": 9.2,
+      "summary": "29.5\u00b0C with 9.2 km/h wind (Open-Meteo live)"
+    }
+  },
+  "weather:27.49,77.67": {
+    "ts": 9999999999,
+    "data": {
+      "temp_c": 22.0,
+      "wind_kmh": 9.0,
+      "summary": "22.0\u00b0C, clear Braj skies in Mathura (cached)"
+    }
+  }
+}

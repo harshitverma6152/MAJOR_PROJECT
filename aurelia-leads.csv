@@ -1,0 +1,151 @@
+lead_code,full_name,city,vertical,current_score,current_tier,pipeline_stage
+LP-100000,Ritika Patel,Hyderabad,real_estate,15.5,Cold,Lost
+LP-100001,Divya Kapoor,Hyderabad,finance,5.0,Cold,Lost
+LP-100002,Karan Joshi,Delhi NCR,real_estate,97.5,Hot,Visit_Scheduled
+LP-100003,Vikram Malhotra,Jaipur,finance,12.5,Cold,New
+LP-100004,Naveen Singhania,Chennai,real_estate,5.0,Cold,New
+LP-100005,Aditya Malhotra,Chennai,finance,97.5,Hot,Negotiation
+LP-100006,Ritika Iyer,Delhi NCR,real_estate,97.5,Hot,Negotiation
+LP-100007,Sameer Bansal,Hyderabad,finance,5.0,Cold,Lost
+LP-100008,Ananya Bhatia,Kolkata,real_estate,5.0,Cold,Lost
+LP-100009,Varun Malhotra,Chandigarh,finance,11.5,Cold,Lost
+LP-100010,Varun Mehta,Kolkata,real_estate,15.0,Cold,Lost
+LP-100011,Ritika Bansal,Delhi NCR,finance,5.0,Cold,New
+LP-100012,Shreya Patel,Indore,real_estate,24.5,Cool,New
+LP-100013,Gaurav Bansal,Chennai,finance,9.5,Cold,New
+LP-100014,Arjun Bhatia,Delhi NCR,real_estate,11.0,Cold,Lost
+LP-100015,Ananya Nair,Indore,finance,5.0,Cold,Lost
+LP-100016,Aarav Kulkarni,Bengaluru,real_estate,37.5,Warm,Contacted
+LP-100017,Karan Deshmukh,Chandigarh,finance,5.0,Cold,New
+LP-100018,Aditya Patel,Ahmedabad,real_estate,5.0,Cold,Lost
+LP-100019,Amit Bansal,Hyderabad,finance,6.5,Cold,New
+LP-100020,Karan Mehta,Bengaluru,real_estate,97.5,Hot,Negotiation
+LP-100021,Varun Bhatia,Mumbai,finance,18.5,Cool,New
+LP-100022,Varun Bhatia,Hyderabad,real_estate,9.0,Cold,New
+LP-100023,Divya Bhatia,Delhi NCR,finance,30.0,Cool,New
+LP-100024,Karan Malhotra,Hyderabad,real_estate,9.0,Cold,New
+LP-100025,Rahul Nair,Hyderabad,finance,7.0,Cold,New
+LP-100026,Aarav Joshi,Bengaluru,real_estate,16.0,Cold,Lost
+LP-100027,Sneha Singhania,Coimbatore,finance,5.0,Cold,New
+LP-100028,Sameer Patel,Pune,real_estate,97.5,Hot,Qualified
+LP-100029,Tanvi Bansal,Pune,finance,14.5,Cold,Lost
+LP-100030,Aarav Bansal,Pune,real_estate,97.5,Hot,Negotiation
+LP-100031,Tanvi Reddy,Jaipur,finance,5.0,Cold,Lost
+LP-100032,Ananya Kulkarni,Chandigarh,real_estate,5.0,Cold,Lost
+LP-100033,Varun Sharma,Ahmedabad,finance,5.0,Cold,New
+LP-100034,Karan Nair,Pune,real_estate,15.5,Cold,Lost
+LP-100035,Rahul Gupta,Indore,finance,5.0,Cold,New
+LP-100036,Rohan Patel,Coimbatore,real_estate,21.0,Cool,Contacted
+LP-100037,Rahul Verma,Chandigarh,finance,30.5,Cool,Contacted
+LP-100038,Priya Patel,Chandigarh,real_estate,22.5,Cool,New
+LP-100039,Varun Malhotra,Jaipur,finance,14.5,Cold,Lost
+LP-100040,Divya Bansal,Indore,real_estate,5.0,Cold,New
+LP-100041,Vikram Singhania,Jaipur,finance,97.5,Hot,Negotiation
+LP-100042,Aarav Verma,Bengaluru,real_estate,23.5,Cool,Contacted
+LP-100043,Amit Kulkarni,Bengaluru,finance,97.5,Hot,Qualified
+LP-100044,Naveen Kulkarni,Kolkata,real_estate,5.0,Cold,New
+LP-100045,Gaurav Kapoor,Kolkata,finance,5.0,Cold,Lost
+LP-100046,Manish Kulkarni,Coimbatore,real_estate,5.0,Cold,Lost
+LP-100047,Neha Kulkarni,Coimbatore,finance,10.0,Cold,Lost
+LP-100048,Ananya Kapoor,Coimbatore,real_estate,6.0,Cold,Lost
+LP-100049,Varun Kulkarni,Ahmedabad,finance,5.0,Cold,New
+LP-100050,Isha Reddy,Ahmedabad,real_estate,37.5,Warm,New
+LP-100051,Rahul Malhotra,Chennai,finance,5.0,Cold,New
+LP-100052,Manish Sharma,Chennai,real_estate,5.0,Cold,Lost
+LP-100053,Aarav Reddy,Indore,finance,5.0,Cold,New
+LP-100054,Gaurav Patel,Pune,real_estate,5.0,Cold,New
+LP-100055,Tanvi Nair,Hyderabad,finance,44.0,Warm,Contacted
+LP-100056,Sneha Kapoor,Chandigarh,real_estate,97.5,Hot,Qualified
+LP-100057,Isha Reddy,Indore,finance,11.5,Cold,Lost
+LP-100058,Priya Kulkarni,Kolkata,real_estate,97.5,Hot,Negotiation
+LP-100059,Priya Iyer,Pune,finance,5.0,Cold,Lost
+LP-100060,Ananya Mehta,Kolkata,real_estate,19.0,Cool,Lost
+LP-100061,Siddharth Kulkarni,Pune,finance,43.5,Warm,Contacted
+LP-100062,Sneha Joshi,Hyderabad,real_estate,24.5,Cool,New
+LP-100063,Ananya Bhatia,Chandigarh,finance,25.5,Cool,Contacted
+LP-100064,Tanvi Reddy,Chandigarh,real_estate,97.5,Hot,Visit_Scheduled
+LP-100065,Siddharth Bhatia,Delhi NCR,finance,5.0,Cold,New
+LP-100066,Divya Verma,Pune,real_estate,5.0,Cold,Lost
+LP-100067,Karan Malhotra,Pune,finance,23.5,Cool,Contacted
+LP-100068,Ritika Nair,Delhi NCR,real_estate,10.5,Cold,New
+LP-100069,Gaurav Bhatia,Pune,finance,44.0,Warm,New
+LP-100070,Sameer Nair,Hyderabad,real_estate,5.0,Cold,Lost
+LP-100071,Arjun Singhania,Coimbatore,finance,5.0,Cold,Lost
+LP-100072,Rohan Kapoor,Pune,real_estate,5.0,Cold,New
+LP-100073,Aarav Deshmukh,Kolkata,finance,42.5,Warm,New
+LP-100074,Manish Gupta,Indore,real_estate,97.5,Hot,Qualified
+LP-100075,Rohan Joshi,Chennai,finance,13.0,Cold,New
+LP-100076,Varun Verma,Jaipur,real_estate,5.0,Cold,Lost
+LP-100077,Tanvi Bhatia,Jaipur,finance,28.5,Cool,New
+LP-100078,Aditya Joshi,Delhi NCR,real_estate,41.5,Warm,New
+LP-100079,Karan Joshi,Hyderabad,finance,5.0,Cold,Lost
+LP-100080,Rahul Sharma,Jaipur,real_estate,97.5,Hot,Visit_Scheduled
+LP-100081,Amit Joshi,Coimbatore,finance,24.0,Cool,New
+LP-100082,Arjun Bhatia,Ahmedabad,real_estate,18.5,Cool,Lost
+LP-100083,Isha Patel,Mumbai,finance,5.0,Cold,New
+LP-100084,Gaurav Malhotra,Indore,real_estate,7.5,Cold,Lost
+LP-100085,Gaurav Mehta,Pune,finance,15.5,Cold,Lost
+LP-100086,Pooja Singhania,Chennai,real_estate,9.0,Cold,New
+LP-100087,Divya Iyer,Jaipur,finance,5.0,Cold,Lost
+LP-100088,Isha Deshmukh,Mumbai,real_estate,12.0,Cold,Lost
+LP-100089,Siddharth Kapoor,Pune,finance,25.0,Cool,New
+LP-100090,Siddharth Singhania,Ahmedabad,real_estate,17.5,Cold,Lost
+LP-100091,Arjun Bhatia,Hyderabad,finance,16.5,Cold,New
+LP-100092,Aditya Verma,Mumbai,real_estate,97.5,Hot,Visit_Scheduled
+LP-100093,Ananya Reddy,Chandigarh,finance,5.0,Cold,Lost
+LP-100094,Aditya Joshi,Hyderabad,real_estate,5.0,Cold,New
+LP-100095,Aditya Joshi,Pune,finance,5.0,Cold,Lost
+LP-100096,Priya Kulkarni,Kolkata,real_estate,97.5,Hot,Visit_Scheduled
+LP-100097,Aditya Patel,Delhi NCR,finance,22.5,Cool,Contacted
+LP-100098,Divya Reddy,Bengaluru,real_estate,15.5,Cold,Lost
+LP-100099,Isha Joshi,Bengaluru,finance,17.5,Cold,Lost
+LP-100100,Isha Mehta,Indore,real_estate,31.5,Cool,New
+LP-100101,Vikram Nair,Chennai,finance,5.0,Cold,Lost
+LP-100102,Rahul Iyer,Delhi NCR,real_estate,5.0,Cold,Lost
+LP-100103,Neha Kapoor,Kolkata,finance,28.5,Cool,Contacted
+LP-100104,Rohan Singhania,Mumbai,real_estate,18.5,Cool,Lost
+LP-100105,Vikram Bansal,Delhi NCR,finance,6.0,Cold,New
+LP-100106,Shreya Singhania,Ahmedabad,real_estate,16.0,Cold,New
+LP-100107,Isha Kulkarni,Ahmedabad,finance,5.0,Cold,Lost
+LP-100108,Sameer Bhatia,Bengaluru,real_estate,5.0,Cold,Lost
+LP-100109,Divya Bansal,Chennai,finance,15.0,Cold,New
+LP-100110,Ananya Reddy,Bengaluru,real_estate,18.0,Cool,Lost
+LP-100111,Naveen Sharma,Mumbai,finance,8.0,Cold,New
+LP-100112,Pooja Reddy,Bengaluru,real_estate,32.5,Cool,New
+LP-100113,Priya Iyer,Jaipur,finance,24.0,Cool,Contacted
+LP-100114,Isha Kapoor,Ahmedabad,real_estate,27.0,Cool,Contacted
+LP-100115,Sameer Bhatia,Mumbai,finance,97.5,Hot,Negotiation
+LP-100116,Rahul Singhania,Kolkata,real_estate,29.5,Cool,New
+LP-100117,Sameer Gupta,Ahmedabad,finance,17.0,Cold,Lost
+LP-100118,Tanvi Kapoor,Mumbai,real_estate,9.5,Cold,Lost
+LP-100119,Varun Patel,Ahmedabad,finance,7.5,Cold,Lost
+LP-100120,Shreya Patel,Chennai,real_estate,25.5,Cool,Contacted
+LP-100121,Neha Mehta,Kolkata,finance,97.5,Hot,Negotiation
+LP-100122,Ritika Bansal,Delhi NCR,real_estate,19.0,Cool,Lost
+LP-100123,Rohan Gupta,Kolkata,finance,35.5,Warm,Contacted
+LP-100124,Gaurav Malhotra,Coimbatore,real_estate,5.0,Cold,New
+LP-100125,Neha Verma,Coimbatore,finance,25.5,Cool,Contacted
+LP-100126,Shreya Iyer,Ahmedabad,real_estate,5.0,Cold,New
+LP-100127,Priya Patel,Pune,finance,97.5,Hot,Negotiation
+LP-100128,Siddharth Malhotra,Pune,real_estate,97.5,Hot,Negotiation
+LP-100129,Ritika Kapoor,Chennai,finance,25.5,Cool,New
+LP-100130,Neha Reddy,Chandigarh,real_estate,29.0,Cool,Contacted
+LP-100131,Tanvi Iyer,Ahmedabad,finance,27.0,Cool,New
+LP-100132,Naveen Kulkarni,Hyderabad,real_estate,5.0,Cold,New
+LP-100133,Shreya Kapoor,Jaipur,finance,97.5,Hot,Visit_Scheduled
+LP-100134,Tanvi Patel,Pune,real_estate,28.0,Cool,Contacted
+LP-100135,Sneha Sharma,Chandigarh,finance,5.0,Cold,New
+LP-100136,Aditya Bansal,Mumbai,real_estate,13.5,Cold,New
+LP-100137,Gaurav Sharma,Pune,finance,27.5,Cool,New
+LP-100138,Siddharth Kulkarni,Hyderabad,real_estate,11.0,Cold,Lost
+LP-100139,Naveen Sharma,Hyderabad,finance,99.0,Hot,Qualified
+LP-100140,Pooja Mehta,Chandigarh,real_estate,5.0,Cold,New
+LP-100141,Arjun Sharma,Chennai,finance,17.0,Cold,Lost
+LP-100142,Naveen Bansal,Indore,real_estate,41.5,Warm,New
+LP-100143,Siddharth Nair,Mumbai,finance,5.0,Cold,New
+LP-100144,Rohan Nair,Indore,real_estate,5.0,Cold,New
+LP-100145,Amit Bansal,Chennai,finance,5.0,Cold,Lost
+LP-100146,Siddharth Bansal,Indore,real_estate,33.5,Cool,Contacted
+LP-100147,Isha Verma,Jaipur,finance,17.0,Cold,Lost
+LP-100148,Ritika Malhotra,Delhi NCR,real_estate,26.0,Cool,New
+LP-100149,Karan Gupta,Mumbai,finance,5.0,Cold,Lost

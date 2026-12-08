@@ -1,0 +1,453 @@
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import { Search, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Sidebar } from "@/components/Sidebar";
+import { LandingShowcaseView } from "@/components/LandingShowcaseView";
+import { CommandCenterView } from "@/components/CommandCenterView";
+import { LeadsCRMView } from "@/components/LeadsCRMView";
+import { PipelineKanbanView } from "@/components/PipelineKanbanView";
+import { WhatIfSimulatorView } from "@/components/WhatIfSimulatorView";
+import { AIAgentStudioView } from "@/components/AIAgentStudioView";
+import { ComplianceView } from "@/components/ComplianceView";
+import { LeadDrawer } from "@/components/LeadDrawer";
+import { GeminiChatbot } from "@/components/GeminiChatbot";
+import { Lead, KPIStats } from "@/lib/types";
+
+interface ViewTheme {
+  image: string;
+  overlay: string;
+}
+
+const VIEW_THEMES: Record<string, ViewTheme> = {
+  landing: {
+    image: "/images/hero-villa.jpg",
+    overlay: "from-[#0b0b0c]/94 via-[#0b0b0c]/88 to-[#0b0b0c]/95",
+  },
+  command: {
+    image: "/images/penthouse-lounge.jpg",
+    overlay: "from-[#090b10]/94 via-[#0d1018]/88 to-[#090b10]/95",
+  },
+  crm: {
+    image: "/images/marble-foyer.jpg",
+    overlay: "from-[#0e0c0a]/94 via-[#14110e]/88 to-[#0b0a09]/95",
+  },
+  pipeline: {
+    image: "/images/coastal-estate.jpg",
+    overlay: "from-[#090f0d]/94 via-[#0d1512]/88 to-[#080c0b]/95",
+  },
+  agent: {
+    image: "/images/alpine-chalet.jpg",
+    overlay: "from-[#0e0b09]/94 via-[#15110e]/88 to-[#0a0807]/95",
+  },
+  simulator: {
+    image: "/images/desert-estate.jpg",
+    overlay: "from-[#100b0d]/94 via-[#161013]/88 to-[#0a0809]/95",
+  },
+  compliance: {
+    image: "/images/marble-foyer.jpg",
+    overlay: "from-[#0b0c10]/94 via-[#101218]/88 to-[#090a0d]/95",
+  },
+};
+
+export default function DashboardPage() {
+  const [currentTab, setCurrentTab] = useState("landing");
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
+  const [recentLiveEvent, setRecentLiveEvent] = useState<any>(null);
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [chatExternalPrompt, setChatExternalPrompt] = useState<string | null>(null);
+
+  // Command palette, Toast & Demo Mode
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState("");
+  const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [demoActive, setDemoActive] = useState(false);
+  const [demoStatus, setDemoStatus] = useState<string | null>(null);
+
+  const [stats, setStats] = useState<KPIStats>({
+    total_leads: 400,
+    hot_leads: 77,
+    warm_leads: 59,
+    won_leads: 18,
+    avg_score: 40.3,
+    conversion_rate: 4.5,
+    revenue_at_risk: "$142,500",
+  });
+
+  const playChime = useCallback(() => {
+    if (!soundEnabled || typeof window === "undefined") return;
+    try {
+      const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, ctx.currentTime);
+      gain.gain.setValueAtTime(0.05, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } catch {
+      // Audio optional
+    }
+  }, [soundEnabled]);
+
+  const showPriorityToast = useCallback(
+    (title: string, body: string) => {
+      setToast({ title, body });
+      playChime();
+      setTimeout(() => setToast(null), 5000);
+    },
+    [playChime]
+  );
+
+  const loadData = useCallback(async () => {
+    try {
+      const [leadsRes, kpisRes] = await Promise.all([
+        fetch("/api/v1/leads?limit=400"),
+        fetch("/api/v1/leads/summary/kpis"),
+      ]);
+      if (leadsRes.ok) setLeads(await leadsRes.json());
+      if (kpisRes.ok) setStats(await kpisRes.json());
+    } catch (err) {
+      console.error("Failed to load initial data", err);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  // Cmd/Ctrl+K listener
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((o) => !o);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    let ws: WebSocket | null = null;
+    const connectWs = () => {
+      const wsHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
+      ws = new WebSocket(`ws://${wsHost}:8000/ws/leads`);
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.type === "LIVE_SIMULATOR_EVENT" || msg.type === "LIVE_EVENT") {
+            setRecentLiveEvent(msg.data);
+            setLeads((prev) =>
+              prev.map((l) => {
+                if (l.id === msg.data.lead_id) {
+                  return {
+                    ...l,
+                    current_score: msg.data.new_score,
+                    current_tier: msg.data.new_tier,
+                    last_activity_at: msg.data.timestamp,
+                  };
+                }
+                return l;
+              })
+            );
+            if (msg.data.new_tier === "Hot") {
+              showPriorityToast(
+                "Priority Buyer Alert",
+                `${msg.data.lead_name} reached ${msg.data.new_score} (Hot Tier)`
+              );
+            }
+            fetch("/api/v1/leads/summary/kpis")
+              .then((r) => (r.ok ? r.json() : null))
+              .then((kpisData) => {
+                if (kpisData) setStats(kpisData);
+              })
+              .catch(() => {});
+          }
+        } catch (e) {
+          console.error("WS error parsing message", e);
+        }
+      };
+
+      ws.onclose = () => {
+        setTimeout(connectWs, 3000);
+      };
+    };
+
+    connectWs();
+    return () => {
+      ws?.close();
+    };
+  }, [showPriorityToast]);
+
+  const activeTheme = VIEW_THEMES[currentTab] || VIEW_THEMES.landing;
+
+  const handleOpenChatbot = (initialPrompt?: string) => {
+    if (initialPrompt) {
+      setChatExternalPrompt(initialPrompt);
+    }
+    setIsChatOpen(true);
+  };
+
+  const runDemoMode = async () => {
+    if (demoActive) return;
+    setDemoActive(true);
+    setCurrentTab("landing");
+    setDemoStatus("Step 1/5: Client browsing The Aurelia Twilight Villa (Malabar Hill)...");
+    await new Promise((r) => setTimeout(r, 2200));
+
+    setCurrentTab("command");
+    setDemoStatus("Step 2/5: Client runs EMI calculator — triggering live intent score update...");
+    await fetch("/api/v1/events/simulate-one", { method: "POST" }).catch(() => {});
+    await new Promise((r) => setTimeout(r, 2600));
+
+    setDemoStatus("Step 3/5: Priority Buyer threshold crossed — ZYRA preparing outreach...");
+    showPriorityToast("Priority Buyer Alert", "Aarav Mehta crossed 84.5 (Hot Tier) via EMI & Viewing request");
+    handleOpenChatbot("Malabar Hill mein koi villa hai?");
+    await new Promise((r) => setTimeout(r, 3200));
+
+    setIsChatOpen(false);
+    setCurrentTab("agent");
+    setDemoStatus("Step 4/5: Concierge Studio 5-agent crew coordinating Match, Compliance & Viewing...");
+    await new Promise((r) => setTimeout(r, 2800));
+
+    setCurrentTab("command");
+    setDemoStatus("Step 5/5: Private viewing booked (VW-4092) & Overview KPIs updated.");
+    await loadData();
+    setTimeout(() => {
+      setDemoActive(false);
+      setDemoStatus(null);
+    }, 3000);
+  };
+
+  const resetDemo = async () => {
+    setDemoActive(false);
+    setDemoStatus(null);
+    setIsChatOpen(false);
+    setSelectedLead(null);
+    setRecentLiveEvent(null);
+    setCurrentTab("landing");
+    await loadData();
+  };
+
+  const navActions = [
+    { id: "landing", label: "Go to Residences Showcase" },
+    { id: "command", label: "Go to Executive Overview" },
+    { id: "crm", label: "Go to Client Directory" },
+    { id: "pipeline", label: "Go to Acquisition Pipeline & Experiments" },
+    { id: "agent", label: "Go to Concierge Studio (5-Agent Crew)" },
+    { id: "simulator", label: "Go to Intent Simulator" },
+    { id: "compliance", label: "Go to Compliance & Guardrails" },
+  ];
+
+  return (
+    <div className="relative flex min-h-screen bg-[#0b0b0c] text-stone-100 overflow-hidden">
+      {/* Per-View Architectural Background */}
+      <div
+        className="fixed inset-0 z-0 bg-cover bg-center transition-all duration-700"
+        style={{ backgroundImage: `url('${activeTheme.image}')` }}
+      />
+      <div
+        className={`fixed inset-0 z-0 bg-gradient-to-br ${activeTheme.overlay} transition-all duration-700`}
+      />
+
+      {/* Sidebar */}
+      <Sidebar
+        currentTab={currentTab}
+        setCurrentTab={setCurrentTab}
+        onOpenChatbot={() => handleOpenChatbot()}
+      />
+
+      {/* Main Content */}
+      <main className="relative z-10 flex-1 p-6 md:p-8 overflow-y-auto max-h-screen">
+        {/* Top Utility Bar: Cmd+K, Sound Toggle, Demo Mode */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <button
+            onClick={() => setCmdOpen(true)}
+            className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-black/45 hover:bg-black/65 border border-white/10 text-xs text-stone-300 transition"
+          >
+            <Search className="h-3.5 w-3.5 text-[#c9a96e]" />
+            <span>Quick Jump</span>
+            <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-stone-400">
+              Ctrl+K
+            </kbd>
+          </button>
+
+          <div className="flex items-center space-x-2">
+            {demoStatus && (
+              <span className="text-xs text-[#dfd0b2] bg-[#c9a96e]/15 border border-[#c9a96e]/35 px-3 py-1.5 rounded-lg">
+                {demoStatus}
+              </span>
+            )}
+            <button
+              onClick={() => setSoundEnabled((s) => !s)}
+              title={soundEnabled ? "Mute priority alerts" : "Enable alert chime"}
+              className="p-2 rounded-lg bg-black/45 border border-white/10 text-stone-300 hover:text-[#dfd0b2] transition"
+            >
+              {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#c9a96e]" /> : <VolumeX className="h-3.5 w-3.5" />}
+            </button>
+            <button
+              onClick={runDemoMode}
+              disabled={demoActive}
+              className="luxury-gold-btn px-3.5 py-1.5 rounded-lg text-xs inline-flex items-center space-x-1.5 disabled:opacity-50"
+            >
+              <Play className="h-3 w-3" />
+              <span>{demoActive ? "Demo Running..." : "Demo Mode"}</span>
+            </button>
+            <button
+              onClick={resetDemo}
+              title="Reset Demo"
+              className="px-3 py-1.5 rounded-lg text-xs bg-black/45 hover:bg-black/65 border border-white/10 text-stone-300 inline-flex items-center space-x-1.5 transition"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        {currentTab === "landing" && (
+          <LandingShowcaseView
+            stats={stats}
+            onNavigate={setCurrentTab}
+            onOpenChatbot={handleOpenChatbot}
+          />
+        )}
+
+        {currentTab === "command" && (
+          <CommandCenterView
+            stats={stats}
+            leads={leads}
+            onSelectLead={(lead) => setSelectedLead(lead)}
+            recentLiveEvent={recentLiveEvent}
+          />
+        )}
+
+        {currentTab === "crm" && (
+          <LeadsCRMView
+            leads={leads}
+            onSelectLead={(lead) => setSelectedLead(lead)}
+          />
+        )}
+
+        {currentTab === "pipeline" && (
+          <PipelineKanbanView
+            leads={leads}
+            onSelectLead={(lead) => setSelectedLead(lead)}
+            onLeadStageChanged={(updated) => {
+              setLeads((prev) =>
+                prev.map((l) => (l.id === updated.id ? updated : l))
+              );
+            }}
+          />
+        )}
+
+        {currentTab === "simulator" && <WhatIfSimulatorView />}
+
+        {currentTab === "agent" && <AIAgentStudioView />}
+
+        {currentTab === "compliance" && <ComplianceView />}
+      </main>
+
+      {/* Priority Buyer Toast */}
+      {toast && (
+        <div className="fixed top-6 right-6 z-50 max-w-sm rounded-xl bg-[#111114]/95 border border-[#c9a96e]/50 p-4 shadow-2xl animate-luxury-in">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-[#c9a96e] font-semibold">
+            {toast.title}
+          </p>
+          <p className="text-xs text-[#f3efe7] mt-1">{toast.body}</p>
+        </div>
+      )}
+
+      {/* Command Palette (Cmd/Ctrl+K) */}
+      {cmdOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/70 backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-2xl bg-[#111114] border border-white/15 shadow-2xl overflow-hidden">
+            <div className="p-3 border-b border-white/10 flex items-center space-x-2">
+              <Search className="h-4 w-4 text-[#c9a96e]" />
+              <input
+                autoFocus
+                value={cmdQuery}
+                onChange={(e) => setCmdQuery(e.target.value)}
+                placeholder="Jump to view or search client..."
+                className="flex-1 bg-transparent text-xs text-white outline-none placeholder-stone-500"
+              />
+              <button onClick={() => setCmdOpen(false)} className="text-stone-400 hover:text-white">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="max-h-72 overflow-y-auto p-2 space-y-1 text-xs">
+              {navActions
+                .filter((a) => a.label.toLowerCase().includes(cmdQuery.toLowerCase()))
+                .map((a) => (
+                  <button
+                    key={a.id}
+                    onClick={() => {
+                      setCurrentTab(a.id);
+                      setCmdOpen(false);
+                      setCmdQuery("");
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-lg text-stone-200 hover:bg-[#c9a96e]/15 hover:text-[#dfd0b2] transition"
+                  >
+                    {a.label}
+                  </button>
+                ))}
+              {cmdQuery.trim().length > 1 &&
+                leads
+                  .filter((l) => l.full_name.toLowerCase().includes(cmdQuery.toLowerCase()))
+                  .slice(0, 5)
+                  .map((l) => (
+                    <button
+                      key={l.id}
+                      onClick={() => {
+                        setSelectedLead(l);
+                        setCmdOpen(false);
+                        setCmdQuery("");
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-lg text-stone-300 hover:bg-white/5 flex justify-between"
+                    >
+                      <span>{l.full_name} · {l.city}</span>
+                      <span className="text-[#c9a96e]">{l.current_score}</span>
+                    </button>
+                  ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lead Detail Drawer */}
+      {selectedLead && (
+        <LeadDrawer
+          lead={selectedLead}
+          onClose={() => setSelectedLead(null)}
+          onLeadUpdated={(updated) => {
+            setLeads((prev) =>
+              prev.map((l) => (l.id === updated.id ? updated : l))
+            );
+            setSelectedLead(updated);
+          }}
+          onBriefZyra={(prompt) => {
+            setSelectedLead(null);
+            handleOpenChatbot(prompt);
+          }}
+        />
+      )}
+
+      {/* ZYRA Private Residence Advisor */}
+      <GeminiChatbot
+        activeView={currentTab}
+        isOpen={isChatOpen}
+        setIsOpen={setIsChatOpen}
+        externalPrompt={chatExternalPrompt}
+        onClearExternalPrompt={() => setChatExternalPrompt(null)}
+      />
+    </div>
+  );
+}

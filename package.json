@@ -1,0 +1,10 @@
+{
+  "name": "leadpulse-aurelia-estates",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:all": "powershell -ExecutionPolicy Bypass -File ./run_dev.ps1",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build"
+  }
+}
