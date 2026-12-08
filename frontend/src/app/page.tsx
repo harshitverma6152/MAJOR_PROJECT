@@ -136,10 +136,13 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    if (!isLocal) return;
+
     let ws: WebSocket | null = null;
     const connectWs = () => {
-      const wsHost = typeof window !== "undefined" ? window.location.hostname : "localhost";
-      ws = new WebSocket(`ws://${wsHost}:8000/ws/leads`);
+      ws = new WebSocket(`ws://${window.location.hostname}:8000/ws/leads`);
 
       ws.onmessage = (event) => {
         try {
@@ -327,6 +330,12 @@ export default function DashboardPage() {
             leads={leads}
             onSelectLead={(lead) => setSelectedLead(lead)}
             recentLiveEvent={recentLiveEvent}
+            onEventSimulated={(data) => {
+              setRecentLiveEvent(data);
+              if (data.new_tier === "Hot") {
+                showPriorityToast("Priority Buyer Alert", `${data.lead_name} reached ${data.new_score} (Hot Tier)`);
+              }
+            }}
           />
         )}
 

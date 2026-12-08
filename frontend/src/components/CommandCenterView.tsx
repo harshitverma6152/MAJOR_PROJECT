@@ -7,6 +7,7 @@ interface CommandCenterViewProps {
   leads: Lead[];
   onSelectLead: (lead: Lead) => void;
   recentLiveEvent: any;
+  onEventSimulated?: (data: any) => void;
 }
 
 export const CommandCenterView: React.FC<CommandCenterViewProps> = ({
@@ -14,6 +15,7 @@ export const CommandCenterView: React.FC<CommandCenterViewProps> = ({
   leads,
   onSelectLead,
   recentLiveEvent,
+  onEventSimulated,
 }) => {
   const [autoStream, setAutoStream] = useState(false);
   const [tickSec, setTickSec] = useState(0);
@@ -83,7 +85,15 @@ export const CommandCenterView: React.FC<CommandCenterViewProps> = ({
             {autoStream ? "Stop Live Stream" : "Auto Live Stream"}
           </button>
           <button
-            onClick={() => fetch("/api/v1/events/simulate-one", { method: "POST" }).catch(() => {})}
+            onClick={async () => {
+              try {
+                const res = await fetch("/api/v1/events/simulate-one", { method: "POST" });
+                if (res.ok) {
+                  const data = await res.json();
+                  onEventSimulated?.(data);
+                }
+              } catch {}
+            }}
             className="luxury-gold-btn px-4 py-2 rounded-lg text-xs"
           >
             Simulate Client Event
