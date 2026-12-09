@@ -142,13 +142,42 @@ async function handleRequest(req: NextRequest, context: { params: { path: string
     return NextResponse.json(scoreFromFeatures(body));
   }
   if (pathStr === "chatbot/ask") {
-    const res = handleZyraFallback(body.message || "");
-    // Multi-key Gemini polish when GEMINI_API_KEYS or GEMINI_API_KEY is configured on Netlify
+    const res: any = handleZyraFallback(body.message || "");
+    // Multi-key Gemini polish/answer when GEMINI_API_KEYS or GEMINI_API_KEY is configured
     const rawKeys = [process.env.GEMINI_API_KEYS || "", process.env.GEMINI_API_KEY || ""]
       .join(",")
       .split(",")
       .map((k) => k.trim())
       .filter(Boolean);
+
+    const portfolioFacts =
+      "Aurelia Private Estates (LeadPulse AI) Portfolio: " +
+      "1) The Aurelia Twilight Villa (Malabar Hill, Mumbai) ₹18.50 Cr, 6 beds, 9,400 sq.ft, ₹19,681/sq.ft, Contractor: Pallonji & Sons. " +
+      "2) Sovereign Skyline Penthouse (Worli Sea Face, Mumbai) ₹24.00 Cr, 5 beds, 7,800 sq.ft, ₹30,769/sq.ft, Contractor: L&T Realty. " +
+      "3) Villa Azure (Assagao Ridge, Goa) ₹14.25 Cr, 5 beds, 8,100 sq.ft, ₹17,593/sq.ft, Contractor: Konkan Heritage Builders. " +
+      "4) Edelweiss Chalet (Mashobra Crest, Shimla) ₹11.80 Cr, 4 beds, 6,200 sq.ft, ₹19,032/sq.ft, Contractor: Himalayan Timber Works. " +
+      "5) Solstice Mansion (DLF Camellias, Gurugram) ₹21.40 Cr, 6 beds, 10,200 sq.ft, ₹20,980/sq.ft, Contractor: Tata Projects. " +
+      "6) The Belvedere (Sadashivanagar, Bengaluru) ₹16.10 Cr, 5 beds, 7,450 sq.ft, ₹21,611/sq.ft, Contractor: Prestige Group. " +
+      "Plus 100 global & Indian estates across Delhi, Hyderabad, Pune, Jaipur, Udaipur, Dubai, London, Singapore, New York, Paris, Zurich, Tokyo, Sydney, Monaco, Beverly Hills. " +
+      "LeadPulse Scoring: <=69 Cold, 70-79 Warm, 80+ Hot (Arrange Call & Meeting).";
+
+    const sysPrompt = res.is_open_question
+      ? `You are ZYRA, a warm, human private residence advisor for Aurelia Private Estates (LeadPulse AI). Answer the user's question directly and naturally in 2-4 sentences (same language: English or Hinglish) using these verified facts:\n${portfolioFacts}\nNever invent prices or predict future market prices. No emojis.`
+      : `You are ZYRA, a warm, human private residence advisor for Aurelia Private Estates. Rewrite the factual draft below naturally in 2-4 conversational sentences (same language: English or Hinglish), keeping every number, price, city, and distance EXACT. No emojis.`;
+
+    const contents: any[] = [];
+    if (Array.isArray(body.history)) {
+      for (const h of body.history.slice(-6)) {
+        if (h?.content) {
+          contents.push({ role: h.role === "user" ? "user" : "model", parts: [{ text: String(h.content) }] });
+        }
+      }
+    }
+    contents.push({
+      role: "user",
+      parts: [{ text: res.is_open_question ? String(body.message || "") : `Client asked: ${body.message}\nVerified facts: ${res.reply}` }],
+    });
+
     if (rawKeys.length > 0 && !res.compliance_blocked && !res.handoff) {
       for (const apiKey of rawKeys) {
         try {
@@ -157,13 +186,11 @@ async function handleRequest(req: NextRequest, context: { params: { path: string
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              signal: AbortSignal.timeout(5000),
+              signal: AbortSignal.timeout(6000),
               body: JSON.stringify({
-                system_instruction: {
-                  parts: [{ text: "You are ZYRA, a warm, human private residence advisor for Aurelia Private Estates. Rewrite the factual draft in 2-4 natural sentences keeping every number, price, city, and distance exact. No emojis." }],
-                },
-                contents: [{ role: "user", parts: [{ text: `User: ${body.message}\nDraft: ${res.reply}` }] }],
-                generationConfig: { temperature: 0.45, maxOutputTokens: 300 },
+                system_instruction: { parts: [{ text: sysPrompt }] },
+                contents,
+                generationConfig: { temperature: 0.45, maxOutputTokens: 320 },
               }),
             }
           );

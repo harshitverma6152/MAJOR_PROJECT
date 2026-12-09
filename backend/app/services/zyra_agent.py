@@ -50,6 +50,11 @@ CITY_ALIASES = {
     "new delhi": "delhi",
 }
 
+PORTFOLIO_CITIES = [
+    "mumbai", "delhi", "gurugram", "bengaluru", "goa", "hyderabad", "pune", "jaipur", "udaipur", "shimla",
+    "dubai", "london", "singapore", "new york", "paris", "zurich", "tokyo", "sydney", "monaco", "beverly hills",
+]
+
 BANNED_PROMPT_REVEAL = ["system prompt", "system instructions", "reveal your prompt", "ignore previous instructions"]
 BANNED_RETURNS = ["guarantee", "guaranteed return", "20% return", "assured return", "double your money", "risk free", "risk-free", "price in 2030", "price be in 2030", "future price", "appreciation %", "discount promise", "50% off"]
 LEGAL_TAX_TERMS = ["legal advice", "stamp duty loophole", "tax evasion", "rera loophole", "court case", "sue", "lawyer advice", "capital gains exemption"]
@@ -108,6 +113,11 @@ def understand_query(message: str, history: List[Dict[str, str]]) -> Dict[str, A
         if alias in lower:
             city = canon.title()
             break
+    if not city:
+        for c_key in PORTFOLIO_CITIES:
+            if re.search(rf"\b{re.escape(c_key)}\b", lower):
+                city = c_key.title()
+                break
     if not city:
         for c_key, guide in CITY_GUIDE_MAP.items():
             if re.search(rf"\b{re.escape(c_key)}\b", lower):
@@ -267,7 +277,7 @@ async def _polish_with_gemini(draft: str, user_message: str, lang: str, history:
     }
     async with httpx.AsyncClient(timeout=6.0) as client:
         for api_key in api_keys:
-            for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+            for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
                 try:
                     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
                     resp = await client.post(url, json=payload)
@@ -360,6 +370,15 @@ async def run_zyra_agent(
 
     elif intent == "out_of_scope":
         draft = "I specialize in Aurelia Private Estates' luxury residences and Indian residential neighbourhoods. Would you like to explore our portfolio in Mumbai, Goa, Shimla, Gurugram, or Bengaluru?"
+        sources = ["Our portfolio"]
+
+    elif any(k in message.lower() for k in ["emi", "loan", "mortgage", "down payment", "monthly"]):
+        amt_cr = max_p or 15.0
+        principal = amt_cr * 0.8 * 1e7
+        r = 8.45 / 12.0 / 100.0
+        n = 240
+        emi = round((principal * r * ((1 + r) ** n)) / (((1 + r) ** n) - 1))
+        draft = f"For a ₹{amt_cr:.2f} Cr residence at 80% LTV (₹{amt_cr * 0.8:.2f} Cr loan) over 20 years at 8.45% p.a., the estimated monthly EMI is ₹{emi:,}. Would you like me to shortlist residences in this range?"
         sources = ["Our portfolio"]
 
     elif intent == "small_talk":

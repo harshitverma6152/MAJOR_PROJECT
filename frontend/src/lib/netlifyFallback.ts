@@ -270,6 +270,79 @@ export const RESIDENCES: ResidenceItem[] = [
   },
 ];
 
+// Generate 100 additional India & International properties (total 106)
+const EXTRA_HUBS: Array<[string, string[], number, number, string, string]> = [
+  ["Mumbai", ["Bandra West", "Juhu", "Pali Hill", "Cuffe Parade"], 19.06, 72.83, "villa", "/images/hero-villa.jpg"],
+  ["Delhi", ["Lutyens Bungalow Zone", "Jor Bagh", "Vasant Vihar", "Golf Links"], 28.6, 77.21, "mansion", "/images/desert-estate.jpg"],
+  ["Gurugram", ["Golf Course Road", "DLF Phase 5", "Sohna Ridge"], 28.44, 77.09, "penthouse", "/images/penthouse-lounge.jpg"],
+  ["Bengaluru", ["Indiranagar", "Lavelle Road", "Koramangala"], 12.97, 77.6, "residence", "/images/marble-foyer.jpg"],
+  ["Goa", ["Vagator Cliff", "Reis Magos", "Siolim Riverfront"], 15.58, 73.76, "villa", "/images/coastal-estate.jpg"],
+  ["Hyderabad", ["Jubilee Hills", "Banjara Hills", "Kokapet"], 17.42, 78.41, "mansion", "/images/hero-villa.jpg"],
+  ["Pune", ["Koregaon Park", "Boat Club Road", "Kalyani Nagar"], 18.53, 73.89, "villa", "/images/marble-foyer.jpg"],
+  ["Jaipur", ["Civil Lines", "C-Scheme", "Amer Foothills"], 26.91, 75.79, "mansion", "/images/desert-estate.jpg"],
+  ["Udaipur", ["Fateh Sagar", "Lake Pichola", "Sajjangarh"], 24.58, 73.68, "villa", "/images/coastal-estate.jpg"],
+  ["Shimla", ["Kufri Crest", "Chotta Shimla", "Naldehra"], 31.11, 77.21, "chalet", "/images/alpine-chalet.jpg"],
+  ["Dubai", ["Palm Jumeirah", "Emirates Hills", "Downtown Burj"], 25.11, 55.14, "villa", "/images/hero-villa.jpg"],
+  ["London", ["Mayfair", "Knightsbridge", "Belgravia", "Kensington"], 51.51, -0.15, "penthouse", "/images/penthouse-lounge.jpg"],
+  ["Singapore", ["Sentosa Cove", "Orchard Boulevard", "Bukit Timah"], 1.25, 103.82, "penthouse", "/images/penthouse-lounge.jpg"],
+  ["New York", ["Upper East Side", "Tribeca", "Central Park South"], 40.77, -73.96, "penthouse", "/images/penthouse-lounge.jpg"],
+  ["Paris", ["16th Arrondissement", "Saint-Germain", "Champ de Mars"], 48.86, 2.29, "residence", "/images/marble-foyer.jpg"],
+  ["Zurich", ["Zürichberg", "Goldküste", "Seefeld"], 47.37, 8.55, "chalet", "/images/alpine-chalet.jpg"],
+  ["Tokyo", ["Minato-ku", "Azabujuban", "Shoto"], 35.65, 139.73, "residence", "/images/desert-estate.jpg"],
+  ["Sydney", ["Point Piper", "Vaucluse", "Mosman"], -33.86, 151.25, "villa", "/images/coastal-estate.jpg"],
+  ["Monaco", ["Monte Carlo", "Larvotto", "Fontvieille"], 43.74, 7.42, "penthouse", "/images/coastal-estate.jpg"],
+  ["Beverly Hills", ["Trousdale Estates", "Holmby Hills", "Bel Air"], 34.08, -118.4, "mansion", "/images/hero-villa.jpg"],
+];
+const E_PREFIXES = ["Aurelia", "Sovereign", "Imperial", "Belmont", "Veridian", "Celeste", "Grand", "Solitaire", "Regent", "Meridian"];
+const E_SUFFIXES = ["Pavilion", "Terraces", "Sanctuary", "Manor", "Sky Residence", "Estate", "Villa", "Crest", "Gallery", "Enclave"];
+
+for (let i = 0; i < 100; i++) {
+  const [city, locs, lat, lon, ptype, img] = EXTRA_HUBS[i % EXTRA_HUBS.length];
+  const loc = locs[i % locs.length];
+  const name = `${E_PREFIXES[i % E_PREFIXES.length]} ${loc.split(" ")[0]} ${E_SUFFIXES[Math.floor(i / 3) % E_SUFFIXES.length]}`;
+  const price_cr = Math.round((12.0 + (i % 28) * 1.45) * 100) / 100;
+  const beds = 4 + (i % 4);
+  const area_sqft = 4800 + (i % 12) * 520;
+  RESIDENCES.push({
+    id: `estate-${101 + i}`,
+    name,
+    city,
+    locality: loc,
+    lat: Math.round((lat + (i % 5) * 0.004) * 10000) / 10000,
+    lon: Math.round((lon + (i % 5) * 0.004) * 10000) / 10000,
+    type: ptype,
+    bedrooms: beds,
+    bathrooms: beds + 1,
+    area_sqft,
+    carpet_sqft: Math.round(area_sqft * 0.82),
+    extra_sqft_label: `Plot: ${Math.round(area_sqft * 1.25).toLocaleString()} sq.ft`,
+    ceiling_ft: 13,
+    floors: "G + 2",
+    facing: "Prime View",
+    parking: 3,
+    price_cr,
+    rate_per_sqft: Math.round((price_cr * 1e7) / area_sqft),
+    maintenance_pm: 55000,
+    status: "Available",
+    image: img,
+    description: `Curated ${ptype} in ${loc}, ${city} offering ${beds} suites across ${area_sqft.toLocaleString()} sq.ft with private concierge access.`,
+    amenities: ["Private Concierge", "24/7 Security", "Smart Climate", "Landscaped Terrace"],
+    schools: [`International School of ${city}`],
+    hospitals: [`${city} Medical Center`],
+    climate: "Pleasant seasonal climate",
+    best_time: "October to March",
+    contractor: {
+      company: "Aurelia Global Contracting & Partners",
+      engineer: "Er. R. Kulkarni (Lead Structural)",
+      architect: `${city} Bespoke Architectural Studio`,
+      grade: "Seismic-Compliant Architectural Concrete & Natural Stone",
+      warranty: "10-Year Structural Warranty",
+      rera: `GLOBAL-CONT-${101 + i}`,
+      desk: "global-desk@aureliaestates.ai · +91 22 4890 1100",
+    },
+  });
+}
+
 const CITY_COORDS: Record<string, { lat: number; lon: number; guide: string }> = {
   mathura: { lat: 27.4924, lon: 77.6737, guide: "Mathura sits along the Yamuna in the Braj region, connected to Delhi NCR via the Yamuna Expressway (approx. 2.5 hrs from Gurugram)." },
   agra: { lat: 27.1767, lon: 78.0081, guide: "Agra combines Mughal heritage with Yamuna Expressway connectivity to Delhi NCR and Gurugram." },
@@ -470,31 +543,70 @@ export function handleZyraFallback(message: string) {
   }
 
   if (/(show me everything|all residences|all properties|sab dikhao)/.test(lower)) {
+    const flagship = RESIDENCES.slice(0, 6);
     return {
-      reply: "Here are all six residences in our portfolio: " + RESIDENCES.map((r) => `${r.name} (${r.city}, ₹${r.price_cr.toFixed(2)} Cr)`).join(", ") + ".",
+      reply: `Our global portfolio holds ${RESIDENCES.length} residences across India and international hubs. Flagship collection: ` + flagship.map((r) => `${r.name} (${r.city}, ₹${r.price_cr.toFixed(2)} Cr)`).join(", ") + `. Ask about any city like Dubai, London, Mumbai, Goa, or Singapore.`,
       provider: "zyra",
       model: "offline-engine",
       offline_mode: true,
       sources: ["Our portfolio"],
-      cards: RESIDENCES.map((r) => toCard(r)),
+      cards: flagship.map((r) => toCard(r)),
     };
   }
 
-  if (/(sabse sasta|cheapest|lowest price)/.test(lower)) {
-    const r = RESIDENCES[3];
+  // EMI / Loan calculation support
+  if (/(emi|loan|mortgage|monthly|down payment|interest)/.test(lower)) {
+    const budgetCrMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore)/);
+    const amountCr = budgetCrMatch ? parseFloat(budgetCrMatch[1]) : 15.0;
+    const principal = amountCr * 0.8 * 1e7; // 80% LTV
+    const r = 8.45 / 12 / 100;
+    const n = 20 * 12;
+    const emi = Math.round((principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
     return {
-      reply: isHinglish
-        ? `Humari portfolio mein sabse affordable residence ${r.name} (${r.locality}, ${r.city}) hai, ₹${r.price_cr.toFixed(2)} Cr (${r.bedrooms} suites, ${r.area_sqft.toLocaleString()} sq.ft).`
-        : `The most accessible residence in our portfolio is ${r.name} in ${r.locality}, ${r.city} at ₹${r.price_cr.toFixed(2)} Cr.`,
+      reply: `For a ₹${amountCr.toFixed(2)} Cr residence at 80% LTV (₹${(amountCr * 0.8).toFixed(2)} Cr loan) over 20 years at 8.45% p.a., the estimated monthly EMI is ₹${emi.toLocaleString("en-IN")}. Would you like an amortization breakdown or residences matching this budget?`,
       provider: "zyra",
       model: "offline-engine",
       offline_mode: true,
       sources: ["Our portfolio"],
-      cards: [toCard(r)],
+      cards: [],
     };
   }
 
-  // City match or no-match
+  // City match (India + International) before no-match cities
+  const budgetMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore)/);
+  const maxCr = budgetMatch ? parseFloat(budgetMatch[1]) : null;
+  const propType = ["villa", "penthouse", "chalet", "mansion", "residence"].find((t) => lower.includes(t)) || null;
+  const cityHit = RESIDENCES.filter(
+    (r) => lower.includes(r.city.toLowerCase()) && (!propType || r.type === propType)
+  );
+
+  if (cityHit.length > 0) {
+    const under = maxCr ? cityHit.filter((r) => r.price_cr <= maxCr) : cityHit;
+    if (under.length > 0) {
+      const picks = under.slice(0, 4);
+      return {
+        reply: isHinglish
+          ? `${picks[0].city} mein humare paas ${picks.map((r) => `${r.name} (${r.locality}, ₹${r.price_cr.toFixed(2)} Cr)`).join("; ")} available hai. Kya aap full measurements ya viewing schedule karna chahenge?`
+          : `In ${picks[0].city}, we have ${picks.map((r) => `${r.name} in ${r.locality} (₹${r.price_cr.toFixed(2)} Cr, ${r.area_sqft.toLocaleString()} sq.ft)`).join("; ")}. Would you like full details or a private viewing?`,
+        provider: "zyra",
+        model: "offline-engine",
+        offline_mode: true,
+        sources: ["Our portfolio"],
+        cards: picks.map((r) => toCard(r)),
+      };
+    }
+    const closest = cityHit[0];
+    return {
+      reply: `We don't have a residence in ${closest.city} under ₹${maxCr?.toFixed(2)} Cr. The closest match is ${closest.name} in ${closest.locality} at ₹${closest.price_cr.toFixed(2)} Cr (${closest.bedrooms} suites, ${closest.area_sqft.toLocaleString()} sq.ft).`,
+      provider: "zyra",
+      model: "offline-engine",
+      offline_mode: true,
+      sources: ["Our portfolio"],
+      cards: [toCard(closest, `Closest match in ${closest.city}`)],
+    };
+  }
+
+  // Cities with no inventory (e.g. Mathura, Agra, Chandigarh)
   for (const [cKey, info] of Object.entries(CITY_COORDS)) {
     if (new RegExp(`\\b${cKey}\\b`).test(lower)) {
       UNMET_DEMAND[cKey[0].toUpperCase() + cKey.slice(1)] = (UNMET_DEMAND[cKey[0].toUpperCase() + cKey.slice(1)] || 0) + 1;
@@ -515,42 +627,33 @@ export function handleZyraFallback(message: string) {
     }
   }
 
-  const budgetMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore)/);
-  const maxCr = budgetMatch ? parseFloat(budgetMatch[1]) : null;
-  const cityHit = RESIDENCES.filter(
-    (r) => lower.includes(r.city.toLowerCase()) && (!lower.includes("penthouse") || r.type === "penthouse")
-  );
-
-  if (cityHit.length > 0) {
-    const under = maxCr ? cityHit.filter((r) => r.price_cr <= maxCr) : cityHit;
-    if (under.length > 0) {
+  if (propType) {
+    const typeMatches = RESIDENCES.filter((r) => r.type === propType && (!maxCr || r.price_cr <= maxCr));
+    const picks = (typeMatches.length > 0 ? typeMatches : RESIDENCES.filter((r) => r.type === propType)).slice(0, 4);
+    if (picks.length > 0) {
       return {
-        reply: `Based on your criteria, we have ${under.map((r) => `${r.name} in ${r.locality}, ${r.city} (₹${r.price_cr.toFixed(2)} Cr)`).join("; ")}. Would you like full measurements or a private viewing?`,
+        reply: isHinglish
+          ? `Humare paas ${picks.map((r) => `${r.name} (${r.locality}, ${r.city}, ₹${r.price_cr.toFixed(2)} Cr)`).join(" aur ")} available hai. Kya aap kisi ek ki full details ya viewing chahenge?`
+          : `We have ${picks.map((r) => `${r.name} in ${r.locality}, ${r.city} (₹${r.price_cr.toFixed(2)} Cr, ${r.area_sqft.toLocaleString()} sq.ft)`).join(" and ")}. Which one would you like to explore?`,
         provider: "zyra",
         model: "offline-engine",
         offline_mode: true,
         sources: ["Our portfolio"],
-        cards: under.map((r) => toCard(r)),
+        cards: picks.map((r) => toCard(r)),
       };
     }
-    const closest = cityHit[0];
-    return {
-      reply: `We don't have a residence in ${closest.city} under ₹${maxCr?.toFixed(2)} Cr. The closest match is ${closest.name} at ₹${closest.price_cr.toFixed(2)} Cr (${closest.bedrooms} suites, ${closest.area_sqft.toLocaleString()} sq.ft).`,
-      provider: "zyra",
-      model: "offline-engine",
-      offline_mode: true,
-      sources: ["Our portfolio"],
-      cards: [toCard(closest, `Closest match in ${closest.city}`)],
-    };
   }
 
   return {
-    reply: "Good day. I am ZYRA, your private residence advisor. Ask me about any of our six residences, their rates, measurements, contractor details, or recommendations.",
+    reply: isHinglish
+      ? "Main aapki madad karne ke liye taiyar hoon. Aap mujhse kisi bhi city (Mumbai, Goa, Dubai, London, Singapore, Gurugram, Shimla, Bengaluru), property rate, measurements, contractor details, ya EMI ke baare mein pooch sakte hain."
+      : "I would be glad to help with that. You can ask me about residences in India or globally (Mumbai, Goa, Gurugram, Dubai, London, Singapore, New York), pricing and EMI estimates, measurements, contractor details, or LeadPulse intent scoring.",
     provider: "zyra",
     model: "offline-engine",
     offline_mode: true,
     sources: ["Our portfolio"],
     cards: [],
+    is_open_question: true,
   };
 }
 
