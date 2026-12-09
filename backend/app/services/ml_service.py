@@ -142,3 +142,51 @@ def score_lead_features(features: Dict[str, Any]) -> Dict[str, Any]:
         "explanation": explanation,
         "model_source": model_source,
     }
+
+
+def score_lead(data: Any) -> Dict[str, Any]:
+    """Deterministic rule-based lead scoring with breakdown, temperature, and recommendation."""
+    breakdown = {
+        "engagement_views": min(data.views, 20),
+        "emi_activity": min(data.emi_uses * 3, 15),
+        "email_engagement": min(data.email_opens * 2, 10),
+        "call_response": 15 if data.call_responded else 0,
+        "budget_readiness": (
+            15 if data.budget >= 5000000 else
+            10 if data.budget >= 2000000 else
+            5 if data.budget > 0 else 0
+        ),
+        "purchase_timeframe": {
+            "Within 7 days": 15,
+            "Within 30 days": 12,
+            "Within 3 months": 8,
+            "Within 6 months": 5,
+            "Exploring": 2,
+        }.get(data.timeframe, 2),
+        "declared_intent": {
+            "Ready to Buy": 10,
+            "High": 9,
+            "Interested": 6,
+            "Comparing": 4,
+            "Low": 2,
+        }.get(data.intent, 4),
+    }
+
+    score = min(100, sum(breakdown.values()))
+
+    if score >= 80:
+        temperature = "Hot"
+        recommendation = "Call immediately and arrange a consultation."
+    elif score >= 50:
+        temperature = "Warm"
+        recommendation = "Send a personalised offer and follow up within 24 hours."
+    else:
+        temperature = "Cold"
+        recommendation = "Share useful information and nurture the lead."
+
+    return {
+        "score": score,
+        "temperature": temperature,
+        "recommendation": recommendation,
+        "breakdown": breakdown,
+    }

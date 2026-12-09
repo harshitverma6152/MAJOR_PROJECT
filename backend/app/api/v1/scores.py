@@ -1,9 +1,15 @@
 from typing import List, Dict, Any
 from fastapi import APIRouter
-from app.schemas.schemas import WhatIfRequest, WhatIfResponse
-from app.services.ml_service import score_lead_features
+from app.schemas.schemas import WhatIfRequest, WhatIfResponse, LeadScoringBase
+from app.services.ml_service import score_lead_features, score_lead
 
 router = APIRouter(prefix="/scores", tags=["Scores & Simulator"])
+
+
+@router.post("/score-lead")
+async def score_lead_endpoint(data: LeadScoringBase):
+    """Deterministic lead scoring endpoint returning score, temperature, recommendation, and breakdown."""
+    return score_lead(data)
 
 
 @router.post("/score")

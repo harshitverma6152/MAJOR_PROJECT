@@ -38,7 +38,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Health endpoint
+# Root & Health endpoints
+@app.get("/", tags=["Health"])
+async def home():
+    return {
+        "message": "LeadPulse AI Backend Running Successfully!",
+        "status": "online"
+    }
+
 @app.get("/health", tags=["Health"])
 async def health_check():
     return {

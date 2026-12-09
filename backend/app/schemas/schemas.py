@@ -1,6 +1,6 @@
 from typing import Optional, List, Dict, Any
 from datetime import datetime
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 # User Schemas
 class UserBase(BaseModel):
@@ -90,6 +90,31 @@ class LeadBase(BaseModel):
 class LeadCreate(LeadBase):
     current_score: Optional[float] = None
     current_tier: Optional[str] = None
+
+
+class LeadScoringBase(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=180)
+    phone: str = ""
+    segment: str = "Real Estate"
+    source: str = "Website"
+    budget: float = Field(default=0, ge=0)
+    views: int = Field(default=0, ge=0)
+    emi_uses: int = Field(default=0, ge=0)
+    email_opens: int = Field(default=0, ge=0)
+    call_responded: bool = False
+    timeframe: str = "Exploring"
+    intent: str = "Interested"
+    status: str = "New"
+
+
+class LeadScoringOut(LeadScoringBase):
+    id: int = 0
+    score: int
+    temperature: str
+    recommendation: str
+    breakdown: Dict[str, int] = Field(default_factory=dict)
+    model_config = ConfigDict(from_attributes=True)
 
 class LeadUpdate(BaseModel):
     pipeline_stage: Optional[str] = None

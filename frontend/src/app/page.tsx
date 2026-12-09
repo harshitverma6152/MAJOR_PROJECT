@@ -112,7 +112,19 @@ export default function DashboardPage() {
         fetch("/api/v1/leads?limit=400"),
         fetch("/api/v1/leads/summary/kpis"),
       ]);
-      if (leadsRes.ok) setLeads(await leadsRes.json());
+      if (leadsRes.ok) {
+        let fetched: Lead[] = await leadsRes.json();
+        if (typeof window !== "undefined") {
+          try {
+            const saved = localStorage.getItem("aurelia_signed_in_client");
+            if (saved) {
+              const parsed: Lead = JSON.parse(saved);
+              fetched = [parsed, ...fetched.filter((l) => l.id !== parsed.id)];
+            }
+          } catch {}
+        }
+        setLeads(fetched);
+      }
       if (kpisRes.ok) setStats(await kpisRes.json());
     } catch (err) {
       console.error("Failed to load initial data", err);
@@ -278,8 +290,16 @@ export default function DashboardPage() {
             localStorage.setItem("aurelia_signed_in_client", JSON.stringify(newLead));
           }
           setLeads((prev) => [newLead, ...prev.filter((l) => l.id !== newLead.id)]);
-          setStats((prev) => ({ ...prev, total_leads: prev.total_leads + 1 }));
-          showPriorityToast("Welcome to Aurelia", `${newLead.full_name} added to Client Directory`);
+          setStats((prev) => ({
+            ...prev,
+            total_leads: prev.total_leads + 1,
+            hot_leads: newLead.current_tier === "Hot" ? prev.hot_leads + 1 : prev.hot_leads,
+            warm_leads: newLead.current_tier === "Warm" ? prev.warm_leads + 1 : prev.warm_leads,
+          }));
+          showPriorityToast(
+            `${newLead.current_tier} Client Saved`,
+            `${newLead.full_name} saved in Client Directory (${newLead.current_score} pts · ${newLead.current_tier})`
+          );
         }}
       />
     );

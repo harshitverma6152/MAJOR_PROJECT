@@ -15,7 +15,17 @@ export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose, ful
   const [city, setCity] = useState("Malabar Hill, Mumbai");
   const [segment, setSegment] = useState("Luxury Residential");
   const [budgetCr, setBudgetCr] = useState(18.5);
+  const [budgetReadiness, setBudgetReadiness] = useState<"ready" | "in_progress" | "exploring">("in_progress");
+  const [purchaseTimeframe, setPurchaseTimeframe] = useState<"immediate" | "1_3_months" | "3_6_months" | "6_plus">("1_3_months");
   const [loading, setLoading] = useState(false);
+
+  // Compute initial Intent Score & Tier (<=69 Cold, 70-79 Warm, 80+ Hot)
+  const budgetPts = budgetCr >= 20 ? 35 : budgetCr >= 14 ? 30 : 22;
+  const readinessPts = budgetReadiness === "ready" ? 28 : budgetReadiness === "in_progress" ? 22 : 12;
+  const timeframePts = purchaseTimeframe === "immediate" ? 25 : purchaseTimeframe === "1_3_months" ? 18 : purchaseTimeframe === "3_6_months" ? 12 : 6;
+  const initialScore = Math.min(100, budgetPts + readinessPts + timeframePts);
+  const initialTier: "Hot" | "Warm" | "Cold" =
+    initialScore >= 80 ? "Hot" : initialScore >= 70 ? "Warm" : "Cold";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,15 +40,17 @@ export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose, ful
         phone: phone.trim() || "+91 98201 44512",
         city,
         city_tier: "Tier 1",
-        occupation: `${segment} · Signed-in Client`,
+        occupation: `${segment} · ${budgetReadiness.replace("_", " ")} · ${purchaseTimeframe.replace("_", " ")}`,
         budget_min: budgetCr * 0.85 * 1e7,
         budget_max: budgetCr * 1e7,
+        budget_readiness: budgetReadiness,
+        purchase_timeframe: purchaseTimeframe,
         source_channel: "Website",
         website: typeof window !== "undefined" ? window.location.origin : "https://aureliaestates.ai",
         views_count: 1,
-        pipeline_stage: "New",
-        current_score: 35.0,
-        current_tier: "Cool",
+        pipeline_stage: initialTier === "Hot" ? "Visit_Scheduled" : initialTier === "Warm" ? "Qualified" : "New",
+        current_score: initialScore,
+        current_tier: initialTier,
       };
 
       const res = await fetch("/api/v1/leads", {
@@ -63,9 +75,9 @@ export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose, ful
           budget_min: payload.budget_min,
           budget_max: payload.budget_max,
           source_channel: "Website",
-          pipeline_stage: "New",
-          current_score: 35,
-          current_tier: "Cool",
+          pipeline_stage: payload.pipeline_stage,
+          current_score: initialScore,
+          current_tier: initialTier,
           last_activity_at: new Date().toISOString(),
           created_at: new Date().toISOString(),
         });
@@ -176,6 +188,49 @@ export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose, ful
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2.5 text-white outline-none focus:border-[#c9a96e]/60"
               />
             </div>
+            <div>
+              <label className="text-stone-400 block mb-1">Budget Readiness</label>
+              <select
+                value={budgetReadiness}
+                onChange={(e) => setBudgetReadiness(e.target.value as any)}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2.5 text-white outline-none focus:border-[#c9a96e]/60"
+              >
+                <option value="ready">Ready / Pre-Approved</option>
+                <option value="in_progress">Loan In Progress</option>
+                <option value="exploring">Exploring</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-stone-400 block mb-1">Purchase Timeframe</label>
+              <select
+                value={purchaseTimeframe}
+                onChange={(e) => setPurchaseTimeframe(e.target.value as any)}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2.5 text-white outline-none focus:border-[#c9a96e]/60"
+              >
+                <option value="immediate">Immediate (0–30 Days)</option>
+                <option value="1_3_months">1–3 Months</option>
+                <option value="3_6_months">3–6 Months</option>
+                <option value="6_plus">6+ Months</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-lg bg-black/40 border border-white/10 flex items-center justify-between">
+            <span className="text-stone-400">Initial Intent Score:</span>
+            <span className="font-semibold text-[#dfd0b2]">
+              {initialScore} pts ·{" "}
+              <span
+                className={
+                  initialTier === "Hot"
+                    ? "text-emerald-300"
+                    : initialTier === "Warm"
+                    ? "text-amber-300"
+                    : "text-stone-300"
+                }
+              >
+                {initialTier}
+              </span>
+            </span>
           </div>
 
           <button
