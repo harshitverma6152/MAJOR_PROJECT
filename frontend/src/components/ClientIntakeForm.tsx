@@ -24,6 +24,7 @@ export const ClientIntakeForm: React.FC<ClientIntakeFormProps> = ({ onLeadCreate
   const [engagementView, setEngagementView] = useState(15);
   const [extraPoints, setExtraPoints] = useState(15);
   const [meetingDate, setMeetingDate] = useState("Saturday, 11:30 AM IST");
+  const [purchaseRequest, setPurchaseRequest] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedOutcome, setSubmittedOutcome] = useState<{
     name: string;
@@ -269,6 +270,16 @@ export const ClientIntakeForm: React.FC<ClientIntakeFormProps> = ({ onLeadCreate
         </div>
       </div>
 
+      <div className="text-xs">
+        <label className="text-stone-400 block mb-1">Your Purchase Request / Requirement</label>
+        <input
+          value={purchaseRequest}
+          onChange={(e) => setPurchaseRequest(e.target.value)}
+          placeholder="e.g. Looking to buy a 5 BHK sea-facing villa immediately or within 15 days..."
+          className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white outline-none focus:border-[#c9a96e]/50"
+        />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
         {[
           { label: "Email Engagement", val: emailEngagement, set: setEmailEngagement, max: 20 },
@@ -336,6 +347,49 @@ export const ClientIntakeForm: React.FC<ClientIntakeFormProps> = ({ onLeadCreate
               <span>Call &amp; Meeting: {submittedOutcome.meeting}</span>
             </span>
           )}
+        </div>
+      )}
+
+      {purchaseTimeframe === "immediate" && (
+        <div className="p-4 rounded-xl bg-black/40 border border-[#c9a96e]/30 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-[#c9a96e] font-medium">
+              Immediate Purchase — Best Recommended Dealers
+            </span>
+            <span className="text-[11px] text-stone-400">Priority 15-min Desk</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            {[
+              {
+                name: "Vikramaditya Oberoi",
+                desk: "Aurelia South Mumbai & Coastal Desk",
+                specialty: "Sea-Facing Villas & Penthouses (₹12–35 Cr)",
+                rera: "A51900001842",
+                contact: "+91 22 4890 1100",
+              },
+              {
+                name: "Nandini Singhania",
+                desk: "Aurelia NCR & Highland Estates",
+                specialty: "DLF Camellias, Gurugram & Shimla Chalets",
+                rera: "HRERA-PKL-REA-2024-912",
+                contact: "+91 124 410 8800",
+              },
+              {
+                name: "Siddharth Rao",
+                desk: "Aurelia Bengaluru & Goa Private Office",
+                specialty: "Sadashivanagar & Assagao Boutique Villas",
+                rera: "PRM/KA/RERA/1251/446",
+                contact: "+91 80 4120 7700",
+              },
+            ].map((dealer) => (
+              <div key={dealer.name} className="p-3 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
+                <p className="font-semibold text-[#f3efe7]">{dealer.name}</p>
+                <p className="text-[11px] text-[#dfd0b2]">{dealer.desk}</p>
+                <p className="text-[11px] text-stone-400">{dealer.specialty}</p>
+                <p className="text-[10px] text-stone-500 font-mono">RERA: {dealer.rera} · {dealer.contact}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </form>
