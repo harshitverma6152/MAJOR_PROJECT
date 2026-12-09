@@ -430,6 +430,7 @@ export default function DashboardPage() {
           <LeadsCRMView
             leads={leads}
             onSelectLead={(lead) => setSelectedLead(lead)}
+            signedInUserId={signedInUser?.id}
           />
         )}
 

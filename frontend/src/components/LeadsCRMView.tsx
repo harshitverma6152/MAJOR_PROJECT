@@ -5,6 +5,7 @@ import { Lead } from "@/lib/types";
 interface LeadsCRMViewProps {
   leads: Lead[];
   onSelectLead: (lead: Lead) => void;
+  signedInUserId?: string;
 }
 
 const IntentRing: React.FC<{ score: number; tier: string }> = ({ score, tier }) => {
@@ -35,7 +36,7 @@ const IntentRing: React.FC<{ score: number; tier: string }> = ({ score, tier }) 
   );
 };
 
-export const LeadsCRMView: React.FC<LeadsCRMViewProps> = ({ leads, onSelectLead }) => {
+export const LeadsCRMView: React.FC<LeadsCRMViewProps> = ({ leads, onSelectLead, signedInUserId }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTier, setSelectedTier] = useState("all");
   const [selectedCity, setSelectedCity] = useState("all");
@@ -214,7 +215,14 @@ export const LeadsCRMView: React.FC<LeadsCRMViewProps> = ({ leads, onSelectLead 
                     <IntentRing score={lead.current_score} tier={lead.current_tier} />
                   </td>
                   <td className="py-3 px-4">
-                    <div className="font-medium text-[#f3efe7]">{lead.full_name}</div>
+                    <div className="flex items-center space-x-2">
+                      <span className="font-medium text-[#f3efe7]">{lead.full_name}</span>
+                      {signedInUserId && lead.id === signedInUserId && (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#c9a96e]/20 text-[#dfd0b2] border border-[#c9a96e]/40">
+                          You
+                        </span>
+                      )}
+                    </div>
                     <div className="text-[10px] text-stone-500 font-mono">{lead.lead_code} · {lead.source_channel}</div>
                   </td>
                   <td className="py-3 px-4 text-stone-300">{lead.city}</td>
