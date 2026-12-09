@@ -35,7 +35,12 @@ class Lead(Base):
     income_band = Column(String(100), nullable=True)
     budget_min = Column(Float, default=0.0)
     budget_max = Column(Float, default=0.0)
-    source_channel = Column(String(100), default="Organic")  # Google Ads, Meta, Organic, WhatsApp, Referral
+    source_channel = Column(String(100), default="Website")  # Website, Google Ads, Meta, Organic, WhatsApp, Referral
+    segment = Column(String(100), nullable=True, default="Luxury Residential")
+    website = Column(String(255), nullable=True)
+    budget_readiness = Column(String(50), nullable=True, default="ready")
+    purchase_timeframe = Column(String(50), nullable=True, default="immediate")
+    views_count = Column(Integer, default=0)
     campaign_id = Column(String(100), nullable=True)
     pipeline_stage = Column(String(50), default="New", index=True)  # New, Contacted, Qualified, Visit_Scheduled, Negotiation, Won, Lost
     current_score = Column(Float, default=0.0, index=True)  # 0 to 100

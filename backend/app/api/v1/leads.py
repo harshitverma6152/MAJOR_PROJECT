@@ -139,12 +139,19 @@ async def get_lead(lead_id: str, db: AsyncSession = Depends(get_db)):
 
 @router.post("", response_model=LeadResponse, status_code=status.HTTP_201_CREATED)
 async def create_lead(lead_in: LeadCreate, db: AsyncSession = Depends(get_db)):
-    lead_code = f"LP-{str(uuid.uuid4())[:8].upper()}"
+    lead_code = f"AE-{str(uuid.uuid4())[:6].upper()}"
+    data = lead_in.dict()
+    score = data.pop("current_score", None)
+    tier = data.pop("current_tier", None)
+    if score is None:
+        score = 60.0
+    if tier is None:
+        tier = "Hot" if score >= 80 else ("Warm" if score >= 70 else "Cold")
     new_lead = Lead(
-        **lead_in.dict(),
+        **data,
         lead_code=lead_code,
-        current_score=15.0,
-        current_tier="Cold"
+        current_score=float(score),
+        current_tier=tier,
     )
     db.add(new_lead)
     await db.commit()

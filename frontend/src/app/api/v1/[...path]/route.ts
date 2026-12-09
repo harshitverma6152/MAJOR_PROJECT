@@ -56,6 +56,34 @@ async function handleRequest(req: NextRequest, context: { params: { path: string
   if (pathStr === "leads" && req.method === "GET") {
     return NextResponse.json(SEEDED_LEADS);
   }
+  if (pathStr === "leads" && req.method === "POST") {
+    const newLead = {
+      id: `lead-${Date.now()}`,
+      lead_code: `AE-${Math.floor(20000 + Math.random() * 79999)}`,
+      vertical: body.vertical || "real_estate",
+      segment: body.segment || "Luxury Residential",
+      full_name: body.full_name || "New Client",
+      email: body.email || "client@privateclient.in",
+      phone: body.phone || "+91 98XXX XX000",
+      city: body.city || "Mumbai",
+      city_tier: body.city_tier || "Tier 1",
+      occupation: body.occupation || "",
+      budget_min: Number(body.budget_min || 0),
+      budget_max: Number(body.budget_max || 0),
+      budget_readiness: body.budget_readiness || "ready",
+      purchase_timeframe: body.purchase_timeframe || "immediate",
+      source_channel: body.source_channel || "Website",
+      website: body.website || null,
+      views_count: Number(body.views_count || 0),
+      pipeline_stage: body.pipeline_stage || "New",
+      current_score: Number(body.current_score || 0),
+      current_tier: body.current_tier || "Cold",
+      last_activity_at: new Date().toISOString(),
+      created_at: new Date().toISOString(),
+    };
+    SEEDED_LEADS.unshift(newLead);
+    return NextResponse.json(newLead, { status: 201 });
+  }
   if (pathStr === "leads/summary/kpis") {
     const hot = SEEDED_LEADS.filter((l) => l.current_tier === "Hot").length;
     const warm = SEEDED_LEADS.filter((l) => l.current_tier === "Warm").length;

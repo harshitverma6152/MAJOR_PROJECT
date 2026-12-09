@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { Search, Play, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Search, Volume2, VolumeX, X } from "lucide-react";
 import { Sidebar } from "@/components/Sidebar";
 import { LandingShowcaseView } from "@/components/LandingShowcaseView";
 import { CommandCenterView } from "@/components/CommandCenterView";
@@ -58,13 +58,11 @@ export default function DashboardPage() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatExternalPrompt, setChatExternalPrompt] = useState<string | null>(null);
 
-  // Command palette, Toast & Demo Mode
+  // Command palette, Toast & Sound
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [demoActive, setDemoActive] = useState(false);
-  const [demoStatus, setDemoStatus] = useState<string | null>(null);
 
   const [stats, setStats] = useState<KPIStats>({
     total_leads: 400,
@@ -200,47 +198,6 @@ export default function DashboardPage() {
     setIsChatOpen(true);
   };
 
-  const runDemoMode = async () => {
-    if (demoActive) return;
-    setDemoActive(true);
-    setCurrentTab("landing");
-    setDemoStatus("Step 1/5: Client browsing The Aurelia Twilight Villa (Malabar Hill)...");
-    await new Promise((r) => setTimeout(r, 2200));
-
-    setCurrentTab("command");
-    setDemoStatus("Step 2/5: Client runs EMI calculator — triggering live intent score update...");
-    await fetch("/api/v1/events/simulate-one", { method: "POST" }).catch(() => {});
-    await new Promise((r) => setTimeout(r, 2600));
-
-    setDemoStatus("Step 3/5: Priority Buyer threshold crossed — ZYRA preparing outreach...");
-    showPriorityToast("Priority Buyer Alert", "Aarav Mehta crossed 84.5 (Hot Tier) via EMI & Viewing request");
-    handleOpenChatbot("Malabar Hill mein koi villa hai?");
-    await new Promise((r) => setTimeout(r, 3200));
-
-    setIsChatOpen(false);
-    setCurrentTab("agent");
-    setDemoStatus("Step 4/5: Concierge Studio 5-agent crew coordinating Match, Compliance & Viewing...");
-    await new Promise((r) => setTimeout(r, 2800));
-
-    setCurrentTab("command");
-    setDemoStatus("Step 5/5: Private viewing booked (VW-4092) & Overview KPIs updated.");
-    await loadData();
-    setTimeout(() => {
-      setDemoActive(false);
-      setDemoStatus(null);
-    }, 3000);
-  };
-
-  const resetDemo = async () => {
-    setDemoActive(false);
-    setDemoStatus(null);
-    setIsChatOpen(false);
-    setSelectedLead(null);
-    setRecentLiveEvent(null);
-    setCurrentTab("landing");
-    await loadData();
-  };
-
   const navActions = [
     { id: "landing", label: "Go to Residences Showcase" },
     { id: "command", label: "Go to Executive Overview" },
@@ -271,7 +228,7 @@ export default function DashboardPage() {
 
       {/* Main Content */}
       <main className="relative z-10 flex-1 p-6 md:p-8 overflow-y-auto max-h-screen">
-        {/* Top Utility Bar: Cmd+K, Sound Toggle, Demo Mode */}
+        {/* Top Utility Bar: Cmd+K & Sound Toggle */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setCmdOpen(true)}
@@ -284,36 +241,13 @@ export default function DashboardPage() {
             </kbd>
           </button>
 
-          <div className="flex items-center space-x-2">
-            {demoStatus && (
-              <span className="text-xs text-[#dfd0b2] bg-[#c9a96e]/15 border border-[#c9a96e]/35 px-3 py-1.5 rounded-lg">
-                {demoStatus}
-              </span>
-            )}
-            <button
-              onClick={() => setSoundEnabled((s) => !s)}
-              title={soundEnabled ? "Mute priority alerts" : "Enable alert chime"}
-              className="p-2 rounded-lg bg-black/45 border border-white/10 text-stone-300 hover:text-[#dfd0b2] transition"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#c9a96e]" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            <button
-              onClick={runDemoMode}
-              disabled={demoActive}
-              className="luxury-gold-btn px-3.5 py-1.5 rounded-lg text-xs inline-flex items-center space-x-1.5 disabled:opacity-50"
-            >
-              <Play className="h-3 w-3" />
-              <span>{demoActive ? "Demo Running..." : "Demo Mode"}</span>
-            </button>
-            <button
-              onClick={resetDemo}
-              title="Reset Demo"
-              className="px-3 py-1.5 rounded-lg text-xs bg-black/45 hover:bg-black/65 border border-white/10 text-stone-300 inline-flex items-center space-x-1.5 transition"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>Reset</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setSoundEnabled((s) => !s)}
+            title={soundEnabled ? "Mute priority alerts" : "Enable alert chime"}
+            className="p-2 rounded-lg bg-black/45 border border-white/10 text-stone-300 hover:text-[#dfd0b2] transition"
+          >
+            {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#c9a96e]" /> : <VolumeX className="h-3.5 w-3.5" />}
+          </button>
         </div>
 
         {currentTab === "landing" && (
@@ -330,10 +264,16 @@ export default function DashboardPage() {
             leads={leads}
             onSelectLead={(lead) => setSelectedLead(lead)}
             recentLiveEvent={recentLiveEvent}
-            onEventSimulated={(data) => {
-              setRecentLiveEvent(data);
-              if (data.new_tier === "Hot") {
-                showPriorityToast("Priority Buyer Alert", `${data.lead_name} reached ${data.new_score} (Hot Tier)`);
+            onLeadCreated={(newLead) => {
+              setLeads((prev) => [newLead, ...prev]);
+              setStats((prev) => ({
+                ...prev,
+                total_leads: prev.total_leads + 1,
+                hot_leads: newLead.current_tier === "Hot" ? prev.hot_leads + 1 : prev.hot_leads,
+                warm_leads: newLead.current_tier === "Warm" ? prev.warm_leads + 1 : prev.warm_leads,
+              }));
+              if (newLead.current_tier === "Hot") {
+                showPriorityToast("Hot Client — Call & Meeting", `${newLead.full_name} scored ${newLead.current_score} pts`);
               }
             }}
           />

@@ -68,7 +68,8 @@ class LeadScoreResponse(BaseModel):
 
 # Lead Schemas
 class LeadBase(BaseModel):
-    vertical: str
+    vertical: str = "real_estate"
+    segment: Optional[str] = "Luxury Residential"
     full_name: str
     email: str
     phone: str
@@ -78,12 +79,17 @@ class LeadBase(BaseModel):
     income_band: Optional[str] = None
     budget_min: float = 0.0
     budget_max: float = 0.0
-    source_channel: str = "Organic"
+    budget_readiness: Optional[str] = "ready"
+    purchase_timeframe: Optional[str] = "immediate"
+    source_channel: str = "Website"
+    website: Optional[str] = None
+    views_count: int = 0
     campaign_id: Optional[str] = None
     pipeline_stage: str = "New"
 
 class LeadCreate(LeadBase):
-    pass
+    current_score: Optional[float] = None
+    current_tier: Optional[str] = None
 
 class LeadUpdate(BaseModel):
     pipeline_stage: Optional[str] = None
