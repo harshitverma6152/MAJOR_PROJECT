@@ -65,6 +65,7 @@ export default function DashboardPage() {
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [signedInUser, setSignedInUser] = useState<Lead | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
   const [showSignIn, setShowSignIn] = useState(false);
 
   const [stats, setStats] = useState<KPIStats>({
@@ -130,6 +131,7 @@ export default function DashboardPage() {
         }
       } catch {}
     }
+    setAuthChecked(true);
   }, [loadData]);
 
   const updateClientScoreInState = useCallback(
@@ -261,6 +263,27 @@ export default function DashboardPage() {
   }, [showPriorityToast]);
 
   const activeTheme = VIEW_THEMES[currentTab] || VIEW_THEMES.landing;
+
+  if (!authChecked) {
+    return <div className="min-h-screen bg-[#0b0b0c]" />;
+  }
+
+  if (!signedInUser) {
+    return (
+      <SignInView
+        fullPage
+        onSignedIn={(newLead) => {
+          setSignedInUser(newLead);
+          if (typeof window !== "undefined") {
+            localStorage.setItem("aurelia_signed_in_client", JSON.stringify(newLead));
+          }
+          setLeads((prev) => [newLead, ...prev.filter((l) => l.id !== newLead.id)]);
+          setStats((prev) => ({ ...prev, total_leads: prev.total_leads + 1 }));
+          showPriorityToast("Welcome to Aurelia", `${newLead.full_name} added to Client Directory`);
+        }}
+      />
+    );
+  }
 
   const handleOpenChatbot = (initialPrompt?: string) => {
     if (initialPrompt) {

@@ -5,9 +5,10 @@ import { Lead } from "@/lib/types";
 interface SignInViewProps {
   onSignedIn: (lead: Lead) => void;
   onClose?: () => void;
+  fullPage?: boolean;
 }
 
-export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose }) => {
+export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose, fullPage = false }) => {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -75,9 +76,22 @@ export const SignInView: React.FC<SignInViewProps> = ({ onSignedIn, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="w-full max-w-lg rounded-2xl bg-[#111114] border border-white/15 p-7 shadow-2xl space-y-6 animate-luxury-in relative">
-        {onClose && (
+    <div
+      className={`${
+        fullPage ? "relative min-h-screen" : "fixed inset-0 z-50"
+      } flex items-center justify-center p-4 bg-[#0b0b0c]`}
+    >
+      {fullPage && (
+        <>
+          <div
+            className="fixed inset-0 z-0 bg-cover bg-center"
+            style={{ backgroundImage: "url('/images/hero-villa.jpg')" }}
+          />
+          <div className="fixed inset-0 z-0 bg-gradient-to-br from-[#0b0b0c]/90 via-[#0b0b0c]/80 to-[#0b0b0c]/95" />
+        </>
+      )}
+      <div className="relative z-10 w-full max-w-lg rounded-2xl bg-[#111114]/95 backdrop-blur-xl border border-white/15 p-7 shadow-2xl space-y-6 animate-luxury-in">
+        {onClose && !fullPage && (
           <button
             onClick={onClose}
             className="absolute top-5 right-5 p-2 rounded-lg text-stone-400 hover:text-white hover:bg-white/5 transition"
