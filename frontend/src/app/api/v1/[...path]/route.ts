@@ -143,6 +143,71 @@ async function handleRequest(req: NextRequest, context: { params: { path: string
   }
   if (pathStr === "chatbot/ask") {
     const res = handleZyraFallback(body.message || "");
+    // Multi-key Gemini polish when GEMINI_API_KEYS or GEMINI_API_KEY is configured on Netlify
+    const rawKeys = [process.env.GEMINI_API_KEYS || "", process.env.GEMINI_API_KEY || ""]
+      .join(",")
+      .split(",")
+      .map((k) => k.trim())
+      .filter(Boolean);
+    if (rawKeys.length > 0 && !res.compliance_blocked && !res.handoff) {
+      for (const apiKey of rawKeys) {
+        try {
+          const gResp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(5000),
+              body: JSON.stringify({
+                system_instruction: {
+                  parts: [{ text: "You are ZYRA, a warm, human private residence advisor for Aurelia Private Estates. Rewrite the factual draft in 2-4 natural sentences keeping every number, price, city, and distance exact. No emojis." }],
+                },
+                contents: [{ role: "user", parts: [{ text: `User: ${body.message}\nDraft: ${res.reply}` }] }],
+                generationConfig: { temperature: 0.45, maxOutputTokens: 300 },
+              }),
+            }
+          );
+          if (gResp.ok) {
+            const gData = await gResp.json();
+            const txt = gData?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("").trim();
+            if (txt) {
+              res.reply = txt;
+              res.offline_mode = false;
+              res.model = "gemini";
+              break;
+            }
+          }
+        } catch {}
+      }
+    }
+    const openaiKey = (process.env.OPENAI_API_KEY || "").trim();
+    if (res.offline_mode && openaiKey && !res.compliance_blocked && !res.handoff) {
+      try {
+        const oaResp = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${openaiKey}`, "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(5000),
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+              { role: "system", content: "You are ZYRA, a warm, human private residence advisor for Aurelia Private Estates. Rewrite the factual draft in 2-4 natural sentences keeping every number, price, city, and distance exact. No emojis." },
+              { role: "user", content: `User: ${body.message}\nDraft: ${res.reply}` },
+            ],
+            temperature: 0.45,
+            max_tokens: 300,
+          }),
+        });
+        if (oaResp.ok) {
+          const oaData = await oaResp.json();
+          const txt = oaData?.choices?.[0]?.message?.content?.trim();
+          if (txt) {
+            res.reply = txt;
+            res.offline_mode = false;
+            res.model = "openai";
+          }
+        }
+      } catch {}
+    }
     let updated_score: number | null = null;
     let updated_tier: string | null = null;
     if (body.lead_id) {

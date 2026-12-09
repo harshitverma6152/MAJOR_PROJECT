@@ -17,8 +17,17 @@ class Settings(BaseSettings):
     
     # LLM & AI
     GEMINI_API_KEY: str = ""
+    GEMINI_API_KEYS: str = ""  # Comma-separated list of Gemini API keys for rotation/failover
     OPENAI_API_KEY: str = ""
     DEFAULT_LLM_PROVIDER: str = "gemini"
+
+    def get_gemini_api_keys(self) -> List[str]:
+        keys: List[str] = []
+        if self.GEMINI_API_KEYS:
+            keys.extend([k.strip() for k in self.GEMINI_API_KEYS.split(",") if k.strip()])
+        if self.GEMINI_API_KEY and self.GEMINI_API_KEY.strip() not in keys:
+            keys.append(self.GEMINI_API_KEY.strip())
+        return keys
 
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = [

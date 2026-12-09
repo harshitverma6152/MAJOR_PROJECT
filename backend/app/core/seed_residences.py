@@ -108,16 +108,72 @@ RESIDENCES_DATA = [
     },
 ]
 
+_EXTRA_HUBS = [
+    # India
+    ("Mumbai", ["Bandra West", "Juhu", "Pali Hill", "Cuffe Parade"], 19.06, 72.83, "villa", "/images/hero-villa.jpg"),
+    ("Delhi", ["Lutyens Bungalow Zone", "Jor Bagh", "Vasant Vihar", "Golf Links"], 28.60, 77.21, "mansion", "/images/desert-estate.jpg"),
+    ("Gurugram", ["Golf Course Road", "DLF Phase 5", "Sohna Ridge"], 28.44, 77.09, "penthouse", "/images/penthouse-lounge.jpg"),
+    ("Bengaluru", ["Indiranagar", "Lavelle Road", "Koramangala"], 12.97, 77.60, "residence", "/images/marble-foyer.jpg"),
+    ("Goa", ["Vagator Cliff", "Reis Magos", "Siolim Riverfront"], 15.58, 73.76, "villa", "/images/coastal-estate.jpg"),
+    ("Hyderabad", ["Jubilee Hills", "Banjara Hills", "Kokapet"], 17.42, 78.41, "mansion", "/images/hero-villa.jpg"),
+    ("Pune", ["Koregaon Park", "Boat Club Road", "Kalyani Nagar"], 18.53, 73.89, "villa", "/images/marble-foyer.jpg"),
+    ("Jaipur", ["Civil Lines", "C-Scheme", "Amer Foothills"], 26.91, 75.79, "mansion", "/images/desert-estate.jpg"),
+    ("Udaipur", ["Fateh Sagar", "Lake Pichola", "Sajjangarh"], 24.58, 73.68, "villa", "/images/coastal-estate.jpg"),
+    ("Shimla", ["Kufri Crest", "Chotta Shimla", "Naldehra"], 31.11, 77.21, "chalet", "/images/alpine-chalet.jpg"),
+    # International
+    ("Dubai", ["Palm Jumeirah", "Emirates Hills", "Downtown Burj"], 25.11, 55.14, "villa", "/images/hero-villa.jpg"),
+    ("London", ["Mayfair", "Knightsbridge", "Belgravia", "Kensington"], 51.51, -0.15, "penthouse", "/images/penthouse-lounge.jpg"),
+    ("Singapore", ["Sentosa Cove", "Orchard Boulevard", "Bukit Timah"], 1.25, 103.82, "penthouse", "/images/penthouse-lounge.jpg"),
+    ("New York", ["Upper East Side", "Tribeca", "Central Park South"], 40.77, -73.96, "penthouse", "/images/penthouse-lounge.jpg"),
+    ("Paris", ["16th Arrondissement", "Saint-Germain", "Champ de Mars"], 48.86, 2.29, "residence", "/images/marble-foyer.jpg"),
+    ("Zurich", ["Zürichberg", "Goldküste", "Seefeld"], 47.37, 8.55, "chalet", "/images/alpine-chalet.jpg"),
+    ("Tokyo", ["Minato-ku", "Azabujuban", "Shoto"], 35.65, 139.73, "residence", "/images/desert-estate.jpg"),
+    ("Sydney", ["Point Piper", "Vaucluse", "Mosman"], -33.86, 151.25, "villa", "/images/coastal-estate.jpg"),
+    ("Monaco", ["Monte Carlo", "Larvotto", "Fontvieille"], 43.74, 7.42, "penthouse", "/images/coastal-estate.jpg"),
+    ("Beverly Hills", ["Trousdale Estates", "Holmby Hills", "Bel Air"], 34.08, -118.40, "mansion", "/images/hero-villa.jpg"),
+]
+
+_PREFIXES = ["Aurelia", "Sovereign", "Imperial", "Belmont", "Veridian", "Celeste", "Grand", "Solitaire", "Regent", "Meridian"]
+_SUFFIXES = ["Pavilion", "Terraces", "Sanctuary", "Manor", "Sky Residence", "Estate", "Villa", "Crest", "Gallery", "Enclave"]
+
+for idx in range(100):
+    city, locs, lat, lon, ptype, img = _EXTRA_HUBS[idx % len(_EXTRA_HUBS)]
+    loc = locs[idx % len(locs)]
+    name = f"{_PREFIXES[idx % len(_PREFIXES)]} {loc.split()[0]} {_SUFFIXES[(idx // 3) % len(_SUFFIXES)]}"
+    price_cr = round(12.0 + (idx % 28) * 1.45, 2)
+    beds = 4 + (idx % 4)
+    sqft = 4800 + (idx % 12) * 520
+    RESIDENCES_DATA.append({
+        "id": f"estate-{101 + idx}",
+        "name": name,
+        "city": city,
+        "locality": loc,
+        "latitude": round(lat + (idx % 5) * 0.004, 4),
+        "longitude": round(lon + (idx % 5) * 0.004, 4),
+        "type": ptype,
+        "bedrooms": beds,
+        "bathrooms": beds + 1,
+        "area_sqft": sqft,
+        "price_cr": price_cr,
+        "amenities": ["Private Concierge", "24/7 Security", "Smart Climate", "Landscaped Terrace"],
+        "status": "Available",
+        "description": f"Curated {ptype} in {loc}, {city} offering {beds} suites across {sqft:,} sq.ft with private concierge access.",
+        "image": img,
+    })
+
 
 async def seed_residences_and_demand():
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
     async with AsyncSessionLocal() as session:
-        count = (await session.execute(select(func.count(Residence.id)))).scalar() or 0
-        if count == 0:
-            for item in RESIDENCES_DATA:
+        existing_ids = set((await session.execute(select(Residence.id))).scalars().all())
+        added = 0
+        for item in RESIDENCES_DATA:
+            if item["id"] not in existing_ids:
                 session.add(Residence(**item))
+                added += 1
+        if added:
             await session.commit()
 
         demand_count = (await session.execute(select(func.count(UnmetDemand.id)))).scalar() or 0

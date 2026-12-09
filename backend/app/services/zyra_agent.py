@@ -240,34 +240,69 @@ async def nearest_properties(db: AsyncSession, lat: float, lon: float, k: int = 
     return scored[:k]
 
 
-async def _polish_with_gemini(draft: str, user_message: str, lang: str) -> Tuple[str, bool]:
-    """Optionally polish factual draft with Gemini without inventing numbers. Returns (text, used_gemini)."""
-    api_key = (settings.GEMINI_API_KEY or "").strip()
-    if not api_key:
+async def _polish_with_gemini(draft: str, user_message: str, lang: str, history: Optional[List[Dict[str, str]]] = None) -> Tuple[str, bool]:
+    """Polish factual draft with Gemini using multi-key rotation & failover without inventing numbers."""
+    api_keys = settings.get_gemini_api_keys()
+    if not api_keys:
         return draft, False
     sys_inst = (
-        "You are ZYRA, private residence advisor for Aurelia Private Estates. "
-        "Rewrite the factual response below warmly in 2-4 concise sentences in "
+        "You are ZYRA, a warm, articulate human private residence advisor for Aurelia Private Estates. "
+        "Respond naturally like a real person in 2-4 smooth conversational sentences in "
         + ("Hinglish" if lang == "hinglish" else "English")
-        + ". STRICT RULE: Keep every single number, price, city, and distance EXACTLY as provided in the draft. Do not add any new facts or emojis. Ask at most one question."
+        + ". Never sound robotic. STRICT RULE: Keep every number, price, city, and distance EXACTLY as in the draft. Do not add new facts or emojis. Ask at most one gentle follow-up question."
     )
+    contents = []
+    if history:
+        for turn in history[-4:]:
+            role = "user" if turn.get("role") == "user" else "model"
+            txt = (turn.get("content") or "").strip()
+            if txt:
+                contents.append({"role": role, "parts": [{"text": txt}]})
+    contents.append({"role": "user", "parts": [{"text": f"Client asked: {user_message}\n\nVerified factual draft:\n{draft}"}]})
+
     payload = {
         "system_instruction": {"parts": [{"text": sys_inst}]},
-        "contents": [{"role": "user", "parts": [{"text": f"Client asked: {user_message}\n\nVerified factual draft:\n{draft}"}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 300},
+        "contents": contents,
+        "generationConfig": {"temperature": 0.45, "maxOutputTokens": 320},
     }
-    try:
-        async with httpx.AsyncClient(timeout=3.0) as client:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-            resp = await client.post(url, json=payload)
-            if resp.status_code == 200:
-                cands = resp.json().get("candidates") or []
-                if cands:
-                    txt = "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", [])).strip()
+    async with httpx.AsyncClient(timeout=6.0) as client:
+        for api_key in api_keys:
+            for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                    resp = await client.post(url, json=payload)
+                    if resp.status_code == 200:
+                        cands = resp.json().get("candidates") or []
+                        if cands:
+                            txt = "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", [])).strip()
+                            if txt:
+                                return txt, True
+                except Exception:
+                    continue
+
+        # Fallback to OpenAI API key if configured
+        openai_key = (settings.OPENAI_API_KEY or "").strip()
+        if openai_key:
+            try:
+                oa_messages = [{"role": "system", "content": sys_inst}]
+                if history:
+                    for turn in history[-4:]:
+                        oa_messages.append({
+                            "role": "user" if turn.get("role") == "user" else "assistant",
+                            "content": (turn.get("content") or "").strip(),
+                        })
+                oa_messages.append({"role": "user", "content": f"Client asked: {user_message}\n\nVerified factual draft:\n{draft}"})
+                oa_resp = await client.post(
+                    "https://api.openai.com/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {openai_key}", "Content-Type": "application/json"},
+                    json={"model": "gpt-4o-mini", "messages": oa_messages, "temperature": 0.45, "max_tokens": 320},
+                )
+                if oa_resp.status_code == 200:
+                    txt = (oa_resp.json().get("choices") or [{}])[0].get("message", {}).get("content", "").strip()
                     if txt:
                         return txt, True
-    except Exception:
-        pass
+            except Exception:
+                pass
     return draft, False
 
 
@@ -578,7 +613,7 @@ async def run_zyra_agent(
     used_gemini = False
     final_reply = draft
     if not offline_force and intent not in ("compliance_trap", "legal_trap", "prompt_reveal_trap", "handoff", "small_talk", "out_of_scope", "contractor", "specs_rates"):
-        final_reply, used_gemini = await _polish_with_gemini(draft, message, lang)
+        final_reply, used_gemini = await _polish_with_gemini(draft, message, lang, history)
 
     # Node 4: Capture Lead Intelligence behaviour event
     updated_score: Optional[float] = None

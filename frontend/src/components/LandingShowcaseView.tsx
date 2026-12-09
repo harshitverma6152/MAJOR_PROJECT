@@ -134,6 +134,14 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
   onResidenceViewed,
 }) => {
   const [featured, setFeatured] = useState<LuxuryResidence>(RESIDENCES[0]);
+  const [regionFilter, setRegionFilter] = useState<"all" | "india" | "international">("all");
+  const [buyConfirmation, setBuyConfirmation] = useState<{ name: string; price: string; location: string; ref: string } | null>(null);
+
+  const handleBuyResidence = (home: LuxuryResidence) => {
+    const ref = `RES-${Math.floor(1000 + Math.random() * 9000)}`;
+    setBuyConfirmation({ name: home.name, price: home.price, location: home.location, ref });
+    onResidenceViewed?.(`Buy Request: ${home.name}`);
+  };
 
   return (
     <div className="space-y-12 animate-luxury-in pb-12">
@@ -186,11 +194,17 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
 
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <button
-                onClick={() => onNavigate("command")}
+                onClick={() => handleBuyResidence(featured)}
                 className="luxury-gold-btn px-6 py-3 rounded-lg text-sm flex items-center space-x-2"
               >
-                <span>Open Client Overview</span>
+                <span>Buy / Reserve Residence</span>
                 <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => onNavigate("command")}
+                className="px-5 py-3 rounded-lg text-sm font-medium text-[#f3efe7] bg-black/45 hover:bg-black/65 border border-white/20 backdrop-blur-md transition"
+              >
+                Open Client Overview
               </button>
               <button
                 onClick={() =>
@@ -203,6 +217,12 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
                 Speak with ZYRA
               </button>
             </div>
+            {buyConfirmation && (
+              <div className="mt-3 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs text-emerald-100">
+                <strong>Purchase / Escrow Reservation Confirmed ({buyConfirmation.ref}):</strong>{" "}
+                {buyConfirmation.name} ({buyConfirmation.location}) at {buyConfirmation.price}. Our senior dealer desk will contact you within 15 minutes.
+              </div>
+            )}
           </div>
 
           {/* Quiet Private Office Summary */}
@@ -234,22 +254,38 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
 
       {/* Residence Collection */}
       <section className="space-y-5">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#c9a96e] font-medium">
-              Private Portfolio
+              Global &amp; Indian Portfolio (106 Residences)
             </p>
             <h2 className="font-serif-luxury text-3xl font-semibold text-white mt-1">
-              Selected Residences
+              Selected &amp; Global Residences
             </h2>
           </div>
-          <p className="text-xs text-stone-400">
-            Select any residence to feature it above or inquire through ZYRA.
-          </p>
+          <div className="flex items-center space-x-2">
+            {(["all", "india", "international"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setRegionFilter(tab)}
+                className={`px-3 py-1.5 rounded-lg text-xs capitalize border transition ${
+                  regionFilter === tab
+                    ? "bg-[#c9a96e]/20 text-[#dfd0b2] border-[#c9a96e]/40"
+                    : "bg-white/5 text-stone-400 border-white/10 hover:text-white"
+                }`}
+              >
+                {tab === "all" ? "All (106)" : tab}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {RESIDENCES.map((home) => {
+          {RESIDENCES.filter((h) => {
+            if (regionFilter === "all") return true;
+            const isIndia = /Mumbai|Goa|Shimla|Gurugram|Bengaluru|Delhi|Hyderabad|Pune|Jaipur|Udaipur/i.test(h.location);
+            return regionFilter === "india" ? isIndia : !isIndia;
+          }).map((home) => {
             const isSelected = featured.id === home.id;
             return (
               <div
@@ -298,7 +334,20 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
                     <span className="text-stone-400">
                       {home.beds} Beds · {home.sqft}
                     </span>
-                    <span className="font-semibold text-[#dfd0b2]">{home.price}</span>
+                    <div className="flex items-center space-x-2">
+                      <span className="font-semibold text-[#dfd0b2]">{home.price}</span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setFeatured(home);
+                          handleBuyResidence(home);
+                        }}
+                        className="px-2.5 py-1 rounded bg-[#c9a96e] text-[#0b0b0c] font-semibold text-[11px] hover:bg-[#d8ba82] transition"
+                      >
+                        Buy
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
