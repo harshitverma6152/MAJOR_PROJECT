@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { MapPin, BedDouble, Bath, Maximize2, ArrowRight } from "lucide-react";
-import { KPIStats } from "@/lib/types";
+import { KPIStats, Lead } from "@/lib/types";
+import { ClientIntakeForm } from "@/components/ClientIntakeForm";
 
 interface LandingShowcaseViewProps {
   stats: KPIStats;
   onNavigate: (tab: string) => void;
   onOpenChatbot: (initialPrompt?: string) => void;
+  onLeadCreated?: (lead: Lead) => void;
 }
 
 interface LuxuryResidence {
@@ -127,6 +129,7 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
   stats,
   onNavigate,
   onOpenChatbot,
+  onLeadCreated,
 }) => {
   const [featured, setFeatured] = useState<LuxuryResidence>(RESIDENCES[0]);
 
@@ -298,6 +301,9 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
           })}
         </div>
       </section>
+
+      {/* Client Intake & Intent Scoring Form */}
+      <ClientIntakeForm onLeadCreated={onLeadCreated} />
     </div>
   );
 };

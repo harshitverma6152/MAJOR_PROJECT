@@ -255,6 +255,18 @@ export default function DashboardPage() {
             stats={stats}
             onNavigate={setCurrentTab}
             onOpenChatbot={handleOpenChatbot}
+            onLeadCreated={(newLead) => {
+              setLeads((prev) => [newLead, ...prev]);
+              setStats((prev) => ({
+                ...prev,
+                total_leads: prev.total_leads + 1,
+                hot_leads: newLead.current_tier === "Hot" ? prev.hot_leads + 1 : prev.hot_leads,
+                warm_leads: newLead.current_tier === "Warm" ? prev.warm_leads + 1 : prev.warm_leads,
+              }));
+              if (newLead.current_tier === "Hot") {
+                showPriorityToast("Hot Client — Call & Meeting", `${newLead.full_name} scored ${newLead.current_score} pts`);
+              }
+            }}
           />
         )}
 
