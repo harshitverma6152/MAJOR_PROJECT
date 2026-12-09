@@ -8,18 +8,27 @@ import {
   ShieldCheck,
   Home,
   MessageSquare,
+  LogIn,
+  LogOut,
 } from "lucide-react";
+import { Lead } from "@/lib/types";
 
 interface SidebarProps {
   currentTab: string;
   setCurrentTab: (tab: string) => void;
   onOpenChatbot: () => void;
+  signedInUser?: Lead | null;
+  onOpenSignIn: () => void;
+  onSignOut: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentTab,
   setCurrentTab,
   onOpenChatbot,
+  signedInUser,
+  onOpenSignIn,
+  onSignOut,
 }) => {
   const navItems = [
     { id: "landing", label: "Residences", icon: Home },
@@ -85,20 +94,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
 
-      <div className="pt-4 border-t border-white/10">
-        <div className="flex items-center space-x-3 px-1 py-1">
-          <div className="h-8 w-8 rounded-full bg-[#c9a96e]/20 border border-[#c9a96e]/40 flex items-center justify-center font-serif-luxury font-semibold text-[#dfd0b2] text-xs">
-            AE
+      <div className="pt-4 border-t border-white/10 space-y-2.5">
+        {signedInUser ? (
+          <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="overflow-hidden">
+                <p className="text-xs font-medium text-[#f3efe7] truncate">{signedInUser.full_name}</p>
+                <p className="text-[10px] text-[#c9a96e]">
+                  Score {signedInUser.current_score} · {signedInUser.current_tier}
+                </p>
+              </div>
+              <button
+                onClick={onSignOut}
+                title="Sign Out"
+                className="p-1.5 rounded text-stone-400 hover:text-white hover:bg-white/10 transition"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-          <div className="overflow-hidden">
-            <p className="text-xs font-medium text-stone-200 truncate">
-              Managing Partner
-            </p>
-            <p className="text-[11px] text-stone-500 truncate">
-              Private Client Office
-            </p>
-          </div>
-        </div>
+        ) : (
+          <button
+            onClick={onOpenSignIn}
+            className="w-full luxury-gold-btn py-2 rounded-lg text-xs flex items-center justify-center space-x-1.5"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            <span>Client Sign In</span>
+          </button>
+        )}
       </div>
     </aside>
   );

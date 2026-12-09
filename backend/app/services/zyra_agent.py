@@ -581,14 +581,24 @@ async def run_zyra_agent(
         final_reply, used_gemini = await _polish_with_gemini(draft, message, lang)
 
     # Node 4: Capture Lead Intelligence behaviour event
-    if lead_id and event_types:
+    updated_score: Optional[float] = None
+    updated_tier: Optional[str] = None
+    if lead_id:
         lead_obj = (await db.execute(select(Lead).where(Lead.id == lead_id))).scalar_one_or_none()
         if lead_obj:
-            for ev_t in set(event_types):
+            for ev_t in set(event_types or ["chat_message"]):
                 db.add(LeadEvent(lead_id=lead_obj.id, event_type=ev_t, event_metadata={"city": city, "query": mask_pii_in_text(message)[:80]}, intent_weight=5.0))
-            lead_obj.current_score = min(99.0, round(lead_obj.current_score + 4.0, 1))
-            lead_obj.current_tier = "Hot" if lead_obj.current_score >= 80 else ("Warm" if lead_obj.current_score >= 50 else lead_obj.current_tier)
+            boost = 8.0 if ("viewing_request" in event_types or "budget_signal" in event_types) else 5.0
+            lead_obj.current_score = min(99.0, round(lead_obj.current_score + boost, 1))
+            lead_obj.current_tier = (
+                "Hot" if lead_obj.current_score >= 80
+                else "Warm" if lead_obj.current_score >= 70
+                else "Cool" if lead_obj.current_score >= 25
+                else "Cold"
+            )
             lead_obj.last_activity_at = datetime.utcnow()
+            updated_score = lead_obj.current_score
+            updated_tier = lead_obj.current_tier
 
     await db.commit()
     logger.info("ZYRA query=%r intent=%s sources=%s offline=%s", mask_pii_in_text(message)[:60], intent, sources, not used_gemini)
@@ -604,4 +614,6 @@ async def run_zyra_agent(
         "handoff": handoff,
         "compliance_blocked": compliance_blocked,
         "intent": intent,
+        "updated_score": updated_score,
+        "updated_tier": updated_tier,
     }

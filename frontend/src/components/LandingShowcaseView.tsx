@@ -8,6 +8,7 @@ interface LandingShowcaseViewProps {
   onNavigate: (tab: string) => void;
   onOpenChatbot: (initialPrompt?: string) => void;
   onLeadCreated?: (lead: Lead) => void;
+  onResidenceViewed?: (name: string) => void;
 }
 
 interface LuxuryResidence {
@@ -130,6 +131,7 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
   onNavigate,
   onOpenChatbot,
   onLeadCreated,
+  onResidenceViewed,
 }) => {
   const [featured, setFeatured] = useState<LuxuryResidence>(RESIDENCES[0]);
 
@@ -252,7 +254,10 @@ export const LandingShowcaseView: React.FC<LandingShowcaseViewProps> = ({
             return (
               <div
                 key={home.id}
-                onClick={() => setFeatured(home)}
+                onClick={() => {
+                  setFeatured(home);
+                  onResidenceViewed?.(home.name);
+                }}
                 className={`group cursor-pointer rounded-xl overflow-hidden glass-card border transition-all ${
                   isSelected ? "border-[#c9a96e]/70" : "border-white/10"
                 }`}

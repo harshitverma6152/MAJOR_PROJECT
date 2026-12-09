@@ -142,7 +142,37 @@ async function handleRequest(req: NextRequest, context: { params: { path: string
     return NextResponse.json(scoreFromFeatures(body));
   }
   if (pathStr === "chatbot/ask") {
-    return NextResponse.json(handleZyraFallback(body.message || ""));
+    const res = handleZyraFallback(body.message || "");
+    let updated_score: number | null = null;
+    let updated_tier: string | null = null;
+    if (body.lead_id) {
+      const lead = SEEDED_LEADS.find((l) => l.id === body.lead_id);
+      if (lead) {
+        lead.current_score = Math.min(99, Math.round((lead.current_score + 6) * 10) / 10);
+        lead.current_tier = lead.current_score >= 80 ? "Hot" : lead.current_score >= 70 ? "Warm" : lead.current_score >= 25 ? "Cool" : "Cold";
+        lead.last_activity_at = new Date().toISOString();
+        updated_score = lead.current_score;
+        updated_tier = lead.current_tier;
+      }
+    }
+    return NextResponse.json({ ...res, updated_score, updated_tier });
+  }
+  if (pathStr === "events" && req.method === "POST") {
+    const lead = SEEDED_LEADS.find((l) => l.id === body.lead_id);
+    const weight = Number(body.intent_weight || 4);
+    if (lead) {
+      lead.current_score = Math.min(99, Math.round((lead.current_score + weight) * 10) / 10);
+      lead.current_tier = lead.current_score >= 80 ? "Hot" : lead.current_score >= 70 ? "Warm" : lead.current_score >= 25 ? "Cool" : "Cold";
+      lead.last_activity_at = new Date().toISOString();
+      return NextResponse.json({
+        id: `ev-${Date.now()}`,
+        lead_id: lead.id,
+        event_type: body.event_type || "page_view",
+        new_score: lead.current_score,
+        new_tier: lead.current_tier,
+      }, { status: 201 });
+    }
+    return NextResponse.json({ id: `ev-${Date.now()}`, event_type: body.event_type || "page_view" }, { status: 201 });
   }
   if (pathStr === "events/simulate-one") {
     const lead = SEEDED_LEADS[Math.floor(Math.random() * 20)];

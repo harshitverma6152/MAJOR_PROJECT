@@ -12,6 +12,7 @@ import { AIAgentStudioView } from "@/components/AIAgentStudioView";
 import { ComplianceView } from "@/components/ComplianceView";
 import { LeadDrawer } from "@/components/LeadDrawer";
 import { GeminiChatbot } from "@/components/GeminiChatbot";
+import { SignInView } from "@/components/SignInView";
 import { Lead, KPIStats } from "@/lib/types";
 
 interface ViewTheme {
@@ -63,6 +64,8 @@ export default function DashboardPage() {
   const [cmdQuery, setCmdQuery] = useState("");
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [signedInUser, setSignedInUser] = useState<Lead | null>(null);
+  const [showSignIn, setShowSignIn] = useState(false);
 
   const [stats, setStats] = useState<KPIStats>({
     total_leads: 400,
@@ -117,7 +120,75 @@ export default function DashboardPage() {
 
   useEffect(() => {
     loadData();
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("aurelia_signed_in_client");
+        if (saved) {
+          const parsed: Lead = JSON.parse(saved);
+          setSignedInUser(parsed);
+          setLeads((prev) => (prev.some((l) => l.id === parsed.id) ? prev : [parsed, ...prev]));
+        }
+      } catch {}
+    }
   }, [loadData]);
+
+  const updateClientScoreInState = useCallback(
+    (leadId: string, newScore: number, newTier: string) => {
+      setLeads((prev) =>
+        prev.map((l) =>
+          l.id === leadId
+            ? { ...l, current_score: newScore, current_tier: newTier as Lead["current_tier"], last_activity_at: new Date().toISOString() }
+            : l
+        )
+      );
+      setSignedInUser((prev) => {
+        if (!prev || prev.id !== leadId) return prev;
+        const updated = { ...prev, current_score: newScore, current_tier: newTier as Lead["current_tier"] };
+        if (typeof window !== "undefined") {
+          localStorage.setItem("aurelia_signed_in_client", JSON.stringify(updated));
+        }
+        return updated;
+      });
+      if (newTier === "Hot") {
+        showPriorityToast("Hot Client — Call & Meeting", `Intent score reached ${newScore} pts`);
+      }
+    },
+    [showPriorityToast]
+  );
+
+  const trackUserActivity = useCallback(
+    async (eventType: string, weight: number, meta?: Record<string, any>) => {
+      if (!signedInUser) return;
+      try {
+        const res = await fetch("/api/v1/events", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lead_id: signedInUser.id,
+            event_type: eventType,
+            intent_weight: weight,
+            event_metadata: meta || {},
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.new_score !== undefined && data.new_tier) {
+            updateClientScoreInState(signedInUser.id, data.new_score, data.new_tier);
+            return;
+          }
+        }
+      } catch {}
+      const fallbackScore = Math.min(99, Math.round((signedInUser.current_score + weight) * 10) / 10);
+      const fallbackTier = fallbackScore >= 80 ? "Hot" : fallbackScore >= 70 ? "Warm" : fallbackScore >= 25 ? "Cool" : "Cold";
+      updateClientScoreInState(signedInUser.id, fallbackScore, fallbackTier);
+    },
+    [signedInUser, updateClientScoreInState]
+  );
+
+  const handleTabChange = (tab: string) => {
+    setCurrentTab(tab);
+    trackUserActivity("page_view", 3, { page: tab });
+  };
 
   // Cmd/Ctrl+K listener
   useEffect(() => {
@@ -222,13 +293,19 @@ export default function DashboardPage() {
       {/* Sidebar */}
       <Sidebar
         currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
+        setCurrentTab={handleTabChange}
         onOpenChatbot={() => handleOpenChatbot()}
+        signedInUser={signedInUser}
+        onOpenSignIn={() => setShowSignIn(true)}
+        onSignOut={() => {
+          setSignedInUser(null);
+          if (typeof window !== "undefined") localStorage.removeItem("aurelia_signed_in_client");
+        }}
       />
 
       {/* Main Content */}
       <main className="relative z-10 flex-1 p-6 md:p-8 overflow-y-auto max-h-screen">
-        {/* Top Utility Bar: Cmd+K & Sound Toggle */}
+        {/* Top Utility Bar: Cmd+K, Sound Toggle & Signed-in User */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={() => setCmdOpen(true)}
@@ -241,20 +318,35 @@ export default function DashboardPage() {
             </kbd>
           </button>
 
-          <button
-            onClick={() => setSoundEnabled((s) => !s)}
-            title={soundEnabled ? "Mute priority alerts" : "Enable alert chime"}
-            className="p-2 rounded-lg bg-black/45 border border-white/10 text-stone-300 hover:text-[#dfd0b2] transition"
-          >
-            {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#c9a96e]" /> : <VolumeX className="h-3.5 w-3.5" />}
-          </button>
+          <div className="flex items-center space-x-2">
+            {signedInUser ? (
+              <span className="px-3 py-1.5 rounded-lg bg-[#c9a96e]/15 border border-[#c9a96e]/35 text-xs text-[#dfd0b2]">
+                {signedInUser.full_name} · {signedInUser.current_score} pts ({signedInUser.current_tier})
+              </span>
+            ) : (
+              <button
+                onClick={() => setShowSignIn(true)}
+                className="luxury-gold-btn px-3.5 py-1.5 rounded-lg text-xs"
+              >
+                Client Sign In
+              </button>
+            )}
+            <button
+              onClick={() => setSoundEnabled((s) => !s)}
+              title={soundEnabled ? "Mute priority alerts" : "Enable alert chime"}
+              className="p-2 rounded-lg bg-black/45 border border-white/10 text-stone-300 hover:text-[#dfd0b2] transition"
+            >
+              {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#c9a96e]" /> : <VolumeX className="h-3.5 w-3.5" />}
+            </button>
+          </div>
         </div>
 
         {currentTab === "landing" && (
           <LandingShowcaseView
             stats={stats}
-            onNavigate={setCurrentTab}
+            onNavigate={handleTabChange}
             onOpenChatbot={handleOpenChatbot}
+            onResidenceViewed={(name) => trackUserActivity("property_view", 6, { residence: name })}
             onLeadCreated={(newLead) => {
               setLeads((prev) => [newLead, ...prev]);
               setStats((prev) => ({
@@ -408,7 +500,28 @@ export default function DashboardPage() {
         setIsOpen={setIsChatOpen}
         externalPrompt={chatExternalPrompt}
         onClearExternalPrompt={() => setChatExternalPrompt(null)}
+        leadId={signedInUser?.id}
+        onScoreUpdated={(score, tier) => {
+          if (signedInUser) updateClientScoreInState(signedInUser.id, score, tier);
+        }}
       />
+
+      {/* Client Sign In Modal */}
+      {showSignIn && (
+        <SignInView
+          onClose={() => setShowSignIn(false)}
+          onSignedIn={(newLead) => {
+            setSignedInUser(newLead);
+            if (typeof window !== "undefined") {
+              localStorage.setItem("aurelia_signed_in_client", JSON.stringify(newLead));
+            }
+            setLeads((prev) => [newLead, ...prev.filter((l) => l.id !== newLead.id)]);
+            setStats((prev) => ({ ...prev, total_leads: prev.total_leads + 1 }));
+            setShowSignIn(false);
+            showPriorityToast("Welcome to Aurelia", `${newLead.full_name} added to Client Directory`);
+          }}
+        />
+      )}
     </div>
   );
 }

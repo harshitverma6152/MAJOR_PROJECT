@@ -33,6 +33,8 @@ interface GeminiChatbotProps {
   setIsOpen: (open: boolean) => void;
   externalPrompt?: string | null;
   onClearExternalPrompt?: () => void;
+  leadId?: string;
+  onScoreUpdated?: (score: number, tier: string) => void;
 }
 
 const QUICK_PROMPTS = [
@@ -48,6 +50,8 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({
   setIsOpen,
   externalPrompt,
   onClearExternalPrompt,
+  leadId,
+  onScoreUpdated,
 }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -122,6 +126,7 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({
         body: JSON.stringify({
           message: query,
           active_view: activeView,
+          lead_id: leadId || null,
           history: nextMessages.slice(-8).map((m) => ({
             role: m.role === "user" ? "user" : "model",
             content: m.content,
@@ -133,6 +138,9 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({
 
       const data = await res.json();
       setOfflineMode(Boolean(data.offline_mode));
+      if (data.updated_score !== null && data.updated_score !== undefined && data.updated_tier) {
+        onScoreUpdated?.(data.updated_score, data.updated_tier);
+      }
       setMessages((prev) => [
         ...prev,
         {

@@ -36,6 +36,8 @@ class ProjectChatResponse(BaseModel):
     handoff: bool = False
     compliance_blocked: bool = False
     intent: str = "search"
+    updated_score: Optional[float] = None
+    updated_tier: Optional[str] = None
 
 
 @router.post("/ask", response_model=ProjectChatResponse)
